@@ -103,6 +103,7 @@ export class GitHubGraphQL {
     serverErrorRetries: number,
   ): Promise<Outcome> {
     let response: HttpResponse;
+    let text: string;
     try {
       response = await this.fetch(ENDPOINT, {
         method: "POST",
@@ -113,11 +114,13 @@ export class GitHubGraphQL {
         },
         body: JSON.stringify({ query, variables }),
       });
+      // The connection can also drop after the headers, while the body arrives: the same network error.
+      text = await response.text();
     } catch {
       return { kind: "retry", status: 0, waitMs: backoff(attempt) };
     }
     this.usage.requests++;
-    const json = parseJson(await response.text());
+    const json = parseJson(text);
     const { status } = response;
 
     if (status === 401) throw new AuthError("GitHub rejected the token (401)");
