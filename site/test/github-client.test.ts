@@ -92,6 +92,20 @@ describe("GitHub GraphQL client", () => {
     expect(client.usage.requests).toBe(0);
   });
 
+  it("retries a response whose body breaks off, like any network error", async () => {
+    const { github, clock } = setup();
+    let failures = 2;
+    const cut: typeof github.fetch = async (url, init) => {
+      const whole = await github.fetch(url, init);
+      if (failures-- <= 0) return whole;
+      return { ...whole, text: () => Promise.reject(new TypeError("terminated")) };
+    };
+    const c = new GitHubGraphQL({ token: async () => "t", fetch: cut, clock });
+    expect((await c.query<{ search: unknown }>(Q, vars)).data).not.toBeNull();
+    expect(clock.sleeps).toEqual([5000, 10_000]);
+    expect(c.usage.requests).toBe(1);
+  });
+
   it("gives up after the allowed attempts", async () => {
     const { github, client } = setup({ maxAttempts: 3 });
     for (let i = 0; i < 3; i++) github.queued.push(json({}, 429, { "retry-after": "1" }));

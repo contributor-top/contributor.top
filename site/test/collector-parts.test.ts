@@ -228,6 +228,26 @@ describe("GitHub App token", () => {
     expect(error).not.toBeInstanceOf(AuthError);
   });
 
+  it("retries a token reply whose body breaks off or arrives cut short", async () => {
+    const { clock, fetch } = api(3_600_000);
+    let failures = 2;
+    const cut: FetchLike = async (url, init) => {
+      const whole = await fetch(url, init);
+      if (!url.endsWith("/access_tokens") || failures-- <= 0) return whole;
+      const text = failures === 1 ? () => Promise.reject(new TypeError("terminated")) : async () => '{"token": "gh';
+      return { ...whole, text };
+    };
+    const token = installationToken({
+      appId: "1",
+      privateKey: pem,
+      repo: "contributor-top/contributor.top",
+      fetch: cut,
+      clock,
+    });
+    expect(await token()).toMatch(/^ghs_/);
+    expect(clock.sleeps).toEqual([5000, 10_000]);
+  });
+
   it("knows its bot identity for commits, looking the bot up with the installation token", async () => {
     const { clock, fetch } = api(0);
     expect(await appBotIdentity({ appId: "1", privateKey: pem, fetch, clock }, async () => "ghs_test")).toEqual({

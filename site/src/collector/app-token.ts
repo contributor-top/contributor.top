@@ -36,19 +36,39 @@ const requestInit = (method: string, bearer: string | null, body: unknown) => ({
   ...(body === undefined ? {} : { body: JSON.stringify(body) }),
 });
 
+/** The JSON object of a successful reply, or null when the body did not arrive whole. */
+function parseReply<T>(text: string): T | null {
+  try {
+    const value: unknown = JSON.parse(text);
+    return typeof value === "object" && value !== null ? (value as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** One attempt: the reply, or what went wrong ("502", "network error"). 401/403/404 throw. */
+async function attempt<T>(fetchFn: FetchLike, url: string, init: ReturnType<typeof requestInit>, what: string) {
+  const response = await fetchFn(url, init).catch(() => null);
+  if (!response) return { problem: "network error" };
+  if ([401, 403, 404].includes(response.status)) {
+    throw new AuthError(`GitHub App authentication failed: ${what} → ${response.status}`);
+  }
+  if (response.status >= 300) return { problem: String(response.status) };
+  // The connection can also drop while the body arrives, leaving none or half of one: a network error like any other.
+  const reply = parseReply<T>(await response.text().catch(() => ""));
+  return reply ? { reply } : { problem: "network error" };
+}
+
 async function rest<T>(auth: AppAuth, method: string, path: string, bearer: string | null, body?: unknown): Promise<T> {
   const fetchFn: FetchLike = auth.fetch ?? ((url, init) => fetch(url, init));
   const clock = auth.clock ?? systemClock;
   const init = requestInit(method, bearer, body);
   let problem = "";
-  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    if (attempt > 0) await clock.sleep(5000 * 2 ** (attempt - 1));
-    const response = await fetchFn(`${API}${path}`, init).catch(() => null);
-    if (response && response.status < 300) return JSON.parse(await response.text()) as T;
-    if (response && [401, 403, 404].includes(response.status)) {
-      throw new AuthError(`GitHub App authentication failed: ${method} ${path} → ${response.status}`);
-    }
-    problem = response ? String(response.status) : "network error";
+  for (let n = 0; n < ATTEMPTS; n++) {
+    if (n > 0) await clock.sleep(5000 * 2 ** (n - 1));
+    const result = await attempt<T>(fetchFn, `${API}${path}`, init, `${method} ${path}`);
+    if ("reply" in result) return result.reply;
+    problem = result.problem;
   }
   throw new Error(`GitHub App API unavailable: ${method} ${path} → ${problem}`);
 }
