@@ -177,6 +177,30 @@ describe("finding candidates", () => {
     await expect(findCandidates(client(many), preset(["atlantis"]), 100)).rejects.toBeInstanceOf(IncompleteSearchError);
   });
 
+  it("rides out a few 504s in a row, on a count and on a page of results", async () => {
+    const github = new FakeGitHub(population);
+    for (let i = 0; i < 3; i++) github.queued.push({ status: 504, body: "" });
+    const first = await findCandidates(client(github), PRESETS.get("atlantis") as Preset, 30);
+    expect(first.found).toHaveLength(30);
+
+    // The same again, with the 504s arriving when the search has moved on from counting to reading the results.
+    const counts = github.calls.filter((c) => c.kind === "count").length;
+    const later = new FakeGitHub(population);
+    let requests = 0;
+    const fetch: typeof later.fetch = async (url, init) => {
+      if (requests++ === counts) for (let i = 0; i < 3; i++) later.queued.push({ status: 504, body: "" });
+      return later.fetch(url, init);
+    };
+    const c = new GitHubGraphQL({ token: async () => "t", fetch, clock: fakeClock() });
+    expect((await findCandidates(c, PRESETS.get("atlantis") as Preset, 30)).found).toEqual(first.found);
+  });
+
+  it("gives up on a search that keeps getting 504s", async () => {
+    const github = new FakeGitHub(population);
+    for (let i = 0; i < 5; i++) github.queued.push({ status: 504, body: "" });
+    await expect(findCandidates(client(github), preset(["atlantis"]), 10)).rejects.toMatchObject({ status: 504 });
+  });
+
   it("fails on search errors and unexpected shapes instead of publishing partial data", async () => {
     const errored = new FakeGitHub(population);
     errored.queued.push(json({ data: null, errors: [{ message: "Something went wrong" }] }));

@@ -44,8 +44,15 @@ const pageSchema = z.object({
 /** The search did not return what it promised; the country keeps its previous data. */
 export class IncompleteSearchError extends Error {}
 
+/**
+ * A search request cannot be made smaller, and one that fails costs the country its whole collection. GitHub answers
+ * 502/504 for a minute or so now and then, so these are tried again with growing pauses (5, 10, 20, 40 s) instead of
+ * once.
+ */
+const SERVER_ERROR_RETRIES = 4;
+
 async function run<T>(client: GitHubGraphQL, query: string, variables: Record<string, unknown>, schema: z.ZodType<T>) {
-  const { data, errors } = await client.query<unknown>(query, variables);
+  const { data, errors } = await client.query<unknown>(query, variables, { serverErrorRetries: SERVER_ERROR_RETRIES });
   if (errors.length > 0) throw new IncompleteSearchError(`search failed: ${errors.map((e) => e.message).join("; ")}`);
   const parsed = schema.safeParse(data);
   if (!parsed.success) throw new IncompleteSearchError("search returned an unexpected shape");

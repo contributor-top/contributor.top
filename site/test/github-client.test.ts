@@ -66,6 +66,19 @@ describe("GitHub GraphQL client", () => {
     await expect(twice.client.query(Q, vars)).rejects.toMatchObject({ status: 200 });
   });
 
+  it("retries a 5xx as often as the caller asks, with growing pauses", async () => {
+    const patient = setup();
+    for (let i = 0; i < 3; i++) patient.github.queued.push({ status: 504, body: "" });
+    const { data } = await patient.client.query<{ search: unknown }>(Q, vars, { serverErrorRetries: 4 });
+    expect(data?.search).toBeDefined();
+    expect(patient.clock.sleeps).toEqual([5000, 10_000, 20_000]);
+
+    const spent = setup();
+    for (let i = 0; i < 5; i++) spent.github.queued.push({ status: 504, body: "" });
+    await expect(spent.client.query(Q, vars, { serverErrorRetries: 4 })).rejects.toMatchObject({ status: 504 });
+    expect(spent.clock.sleeps).toEqual([5000, 10_000, 20_000, 40_000]);
+  });
+
   it("retries network errors", async () => {
     const { github, client, clock } = setup();
     let failures = 2;

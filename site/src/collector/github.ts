@@ -42,6 +42,9 @@ export const RATE_LIMIT = "rateLimit { cost limit remaining resetAt }";
 
 type RateLimit = { cost: number; limit: number; remaining: number; resetAt: string };
 
+/** Per request: how many times a 5xx or a body that is not JSON is tried again (once unless the caller says). */
+export type QueryOptions = { readonly serverErrorRetries?: number };
+
 type Outcome =
   | { kind: "done"; data: unknown; errors: GraphQLError[] }
   | { kind: "retry"; status: number; waitMs: number };
@@ -77,12 +80,13 @@ export class GitHubGraphQL {
   async query<T>(
     query: string,
     variables: Record<string, unknown>,
+    { serverErrorRetries = 1 }: QueryOptions = {},
   ): Promise<{ data: T | null; errors: GraphQLError[] }> {
     const attempts = this.options.maxAttempts ?? 5;
     let lastStatus = 0;
     for (let attempt = 0; attempt < attempts; attempt++) {
       await this.beforeRequest();
-      const outcome = await this.attempt(query, variables, attempt);
+      const outcome = await this.attempt(query, variables, attempt, serverErrorRetries);
       if (outcome.kind === "done") return { data: outcome.data as T | null, errors: outcome.errors };
       lastStatus = outcome.status;
       // No point waiting (possibly until the hourly reset) when there is no attempt left.
@@ -92,7 +96,12 @@ export class GitHubGraphQL {
   }
 
   /** One request: either a result, or how long to wait before the next attempt. Fatal cases throw. */
-  private async attempt(query: string, variables: Record<string, unknown>, attempt: number): Promise<Outcome> {
+  private async attempt(
+    query: string,
+    variables: Record<string, unknown>,
+    attempt: number,
+    serverErrorRetries: number,
+  ): Promise<Outcome> {
     let response: HttpResponse;
     try {
       response = await this.fetch(ENDPOINT, {
@@ -117,9 +126,10 @@ export class GitHubGraphQL {
       if (waitMs === null) throw new ApiError(`GitHub refused the request (${status})`, status);
       return { kind: "retry", status, waitMs };
     }
-    // 502/504 usually mean the query was too heavy: retry once, then let the caller shrink it.
+    // 502/504 usually mean the query was too heavy: retry once, then let the caller shrink it. A caller with nothing
+    // to shrink (search) asks for more retries instead.
     if (status >= 500 || json === null || typeof json !== "object") {
-      if (attempt >= 1) throw new ApiError(`GitHub returned ${status} without a usable body`, status);
+      if (attempt >= serverErrorRetries) throw new ApiError(`GitHub returned ${status} without a usable body`, status);
       return { kind: "retry", status, waitMs: backoff(attempt) };
     }
 
