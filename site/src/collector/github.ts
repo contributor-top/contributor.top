@@ -45,9 +45,26 @@ type RateLimit = { cost: number; limit: number; remaining: number; resetAt: stri
 /** Per request: how many times a 5xx or a body that is not JSON is tried again (once unless the caller says). */
 export type QueryOptions = { readonly serverErrorRetries?: number };
 
+/** Why a request was tried again: a 5xx or a body that is not JSON, no or half a response, a rate limit. */
+type RetryReason = "server" | "network" | "rateLimit";
+export type Retries = Readonly<Record<RetryReason, number>>;
+
 type Outcome =
   | { kind: "done"; data: unknown; errors: GraphQLError[] }
-  | { kind: "retry"; status: number; waitMs: number };
+  | { kind: "retry"; why: RetryReason; status: number; waitMs: number };
+
+/** All retries together. */
+export const retriesTotal = (r: Retries): number => r.server + r.network + r.rateLimit;
+
+/** "3 server errors, 1 network error" for the run summary; empty when nothing was retried. */
+export function describeRetries(r: Retries): string {
+  const part = (n: number, one: string) => (n === 0 ? [] : [`${n} ${one}${n === 1 ? "" : "s"}`]);
+  return [
+    ...part(r.server, "server error"),
+    ...part(r.network, "network error"),
+    ...part(r.rateLimit, "rate limit"),
+  ].join(", ");
+}
 
 export type ClientOptions = {
   readonly token: () => Promise<string>;
@@ -66,7 +83,14 @@ const ENDPOINT = "https://api.github.com/graphql";
 const SECONDARY_MIN_WAIT_MS = 60_000;
 
 export class GitHubGraphQL {
-  readonly usage = { requests: 0, cost: 0, remaining: Number.NaN, limit: Number.NaN };
+  /** `retried` counts the requests tried again, by reason: the run summary shows them, nothing else would. */
+  readonly usage = {
+    requests: 0,
+    cost: 0,
+    remaining: Number.NaN,
+    limit: Number.NaN,
+    retried: { server: 0, network: 0, rateLimit: 0 },
+  };
   private readonly fetch: FetchLike;
   private readonly clock: Clock;
   private resetAt = 0;
@@ -89,6 +113,7 @@ export class GitHubGraphQL {
       const outcome = await this.attempt(query, variables, attempt, serverErrorRetries);
       if (outcome.kind === "done") return { data: outcome.data as T | null, errors: outcome.errors };
       lastStatus = outcome.status;
+      this.usage.retried[outcome.why]++;
       // No point waiting (possibly until the hourly reset) when there is no attempt left.
       if (attempt < attempts - 1) await this.wait(outcome.waitMs);
     }
@@ -117,7 +142,7 @@ export class GitHubGraphQL {
       // The connection can also drop after the headers, while the body arrives: the same network error.
       text = await response.text();
     } catch {
-      return { kind: "retry", status: 0, waitMs: backoff(attempt) };
+      return { kind: "retry", why: "network", status: 0, waitMs: backoff(attempt) };
     }
     this.usage.requests++;
     const json = parseJson(text);
@@ -127,20 +152,25 @@ export class GitHubGraphQL {
     if (status === 403 || status === 429) {
       const waitMs = this.rateLimitWait(response, json, attempt);
       if (waitMs === null) throw new ApiError(`GitHub refused the request (${status})`, status);
-      return { kind: "retry", status, waitMs };
+      return { kind: "retry", why: "rateLimit", status, waitMs };
     }
     // 502/504 usually mean the query was too heavy: retry once, then let the caller shrink it. A caller with nothing
     // to shrink (search) asks for more retries instead.
     if (status >= 500 || json === null || typeof json !== "object") {
       if (attempt >= serverErrorRetries) throw new ApiError(`GitHub returned ${status} without a usable body`, status);
-      return { kind: "retry", status, waitMs: backoff(attempt) };
+      return { kind: "retry", why: "server", status, waitMs: backoff(attempt) };
     }
 
     const body = json as { data?: unknown; errors?: GraphQLError[] };
     this.record((body.data as { rateLimit?: RateLimit } | null | undefined)?.rateLimit);
     const errors = Array.isArray(body.errors) ? body.errors : [];
     if (errors.some((e) => e.type === "RATE_LIMITED")) {
-      return { kind: "retry", status, waitMs: Math.max(this.resetAt - this.clock.now(), SECONDARY_MIN_WAIT_MS) };
+      return {
+        kind: "retry",
+        why: "rateLimit",
+        status,
+        waitMs: Math.max(this.resetAt - this.clock.now(), SECONDARY_MIN_WAIT_MS),
+      };
     }
     return { kind: "done", data: body.data ?? null, errors };
   }
