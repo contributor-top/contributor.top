@@ -84,8 +84,6 @@
   "row.reviews": { "one": "{n} public review", "other": "{n} public reviews" },
   "row.private": { "one": "{n} private contribution", "other": "{n} private contributions" },
   "row.privateShare": "{n}% private, cannot be checked (marked from {limit}%).",
-  "row.automated.ratio": "Likely automated: {ratio} commits per pull request, issue or review (limit {limit}). Not in the world ranking.",
-  "row.automated.quiet": "Likely automated: {share}% of commits in one repository of their own with under {stars} stars (limit {limit}%). Not in the world ranking.",
 
   "badge.title": "Get your contributor.top badge",
   "badge.description": "Add a badge with your rank among the most active GitHub users in your country to your GitHub profile README.",

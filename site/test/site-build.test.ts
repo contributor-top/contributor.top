@@ -71,7 +71,8 @@ beforeAll(() => {
     row(3, "zed", 12, 40),
     row(4, "quiet-farm", 14, 30),
   ]);
-  // A commit farm: almost nothing but commits. It stays in its country, marked, and is left out of the world.
+  // A commit farm: almost nothing but commits. The collector ranks none, so only a file from before that (or from
+  // before a change of the rule) still has one: the world leaves it out, its country shows it like any other row.
   ci.breakdown["13"] = { commits: 900000, prs: 1, issues: 0, reviews: 0, private: 0 };
   // Pull requests enough for the ratio, but three quarters of the commits in one repository of its own nobody stars;
   // almost everything else it does is private.
@@ -203,26 +204,17 @@ describe("site built from hostile data", () => {
     );
     expect(existsSync(join(out, "u", "farm-bot.json"))).toBe(true);
     const country = readFileSync(join(out, "cote_divoire", "index.html"), "utf8");
-    const farmRow = country.slice(country.indexOf('id="farm-bot"'), country.indexOf('id="octo-cat"'));
-    // Every mark names its rule and the numbers behind it.
-    expect(farmRow).toContain(
-      "Likely automated: 900,000 commits per pull request, issue or review (limit 50). Not in the world ranking.",
-    );
-    const quietRow = country.slice(country.indexOf('id="quiet-farm"'));
-    expect(quietRow).toContain(
-      "Likely automated: 75% of commits in one repository of their own with under 10 stars (limit 60%). Not in the world ranking.",
-    );
-    expect(country.slice(country.indexOf('id="octo-cat"'), country.indexOf('id="quiet-farm"'))).not.toContain(
-      "Likely automated",
-    );
-    expect(quietRow).not.toContain("cannot be checked");
+    // No row carries a mark for automated commits: such accounts are in no ranking, so nothing is left to mark.
+    expect(country).toContain('id="farm-bot"');
+    expect(country).not.toContain("Likely automated");
+    expect(country).not.toContain("cannot be checked");
     const all = readFileSync(join(out, "cote_divoire", "all", "index.html"), "utf8");
-    expect(all.slice(all.indexOf('id="quiet-farm"'))).toContain("95% private, cannot be checked (marked from 95%).");
+    const quietRow = all.slice(all.indexOf('id="quiet-farm"'));
+    // The lock names its rule and the numbers behind it.
+    expect(quietRow).toContain("95% private, cannot be checked (marked from 95%).");
     // The browser gets the numbers to put the message into the page's language.
-    const ru = readFileSync(join(out, "ru", "cote_divoire", "index.html"), "utf8");
-    const big = new Intl.NumberFormat("ru").format(900000);
-    expect(ru).toContain(`коммитов на каждый PR, issue или ревью — ${big} (порог 50)`);
-    expect(ru).toMatch(/data-k="row.automated.quiet" data-v="[^"]*&quot;share&quot;:75/);
+    const ru = readFileSync(join(out, "ru", "cote_divoire", "all", "index.html"), "utf8");
+    expect(ru).toMatch(/data-k="row.privateShare" data-n="95" data-v="[^"]*&quot;limit&quot;:95/);
     expect(existsSync(join(out, "u", "ghost.json"))).toBe(false);
     expect(existsSync(join(out, "u", "ghost.world.json"))).toBe(false);
   });

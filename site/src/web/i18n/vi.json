@@ -82,8 +82,6 @@
   "row.reviews": { "other": "{n} review công khai" },
   "row.private": { "other": "{n} đóng góp riêng tư" },
   "row.privateShare": "{n}% riêng tư, không thể kiểm chứng (đánh dấu từ {limit}%).",
-  "row.automated.ratio": "Có thể là tự động: {ratio} commit cho mỗi pull request, issue hoặc review (ngưỡng {limit}). Không tính vào bảng xếp hạng thế giới.",
-  "row.automated.quiet": "Có thể là tự động: {share}% commit nằm ở một kho của chính họ có ít hơn {stars} sao (ngưỡng {limit}%). Không tính vào bảng xếp hạng thế giới.",
 
   "badge.title": "Nhận huy hiệu contributor.top của bạn",
   "badge.description": "Thêm vào README hồ sơ GitHub một huy hiệu thể hiện thứ hạng của bạn trong số những người dùng GitHub tích cực nhất ở quốc gia của bạn.",

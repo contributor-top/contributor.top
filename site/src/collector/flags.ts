@@ -58,7 +58,7 @@ export type AutomatedReason = "ratio" | "quiet";
 export const isLikelyAutomated = (a: Activity, rule: AutomatedRule): boolean => automatedReason(a, rule) !== null;
 
 /** Pull requests, issues and reviews together: the activity a commit farm lacks. */
-export const otherActivity = (a: Activity): number => a.prs + a.issues + a.reviews;
+const otherActivity = (a: Activity): number => a.prs + a.issues + a.reviews;
 
 const UNITS: readonly [number, string][] = [
   [1_000_000_000, "B"],
