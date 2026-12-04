@@ -15,7 +15,6 @@
   "about.text": "数据来自公开的 GitHub 个人资料。{link}。",
   "about.source": "GitHub 上的源代码",
   "stars.label": "在 GitHub 上加星",
-  "stars.aria": "在 GitHub 上为 contributor.top 加星标",
   "theme.light": "浅色",
   "theme.dark": "深色",
   "theme.toDark": "切换到深色主题",

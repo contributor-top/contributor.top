@@ -15,7 +15,6 @@
   "about.text": "Veriler herkese açık GitHub profillerinden alınır. {link}.",
   "about.source": "GitHub'da kaynak kodu",
   "stars.label": "GitHub'da yıldız ver",
-  "stars.aria": "contributor.top'a GitHub'da yıldız ver",
   "theme.light": "Açık",
   "theme.dark": "Koyu",
   "theme.toDark": "Koyu temaya geç",

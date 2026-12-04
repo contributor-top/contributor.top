@@ -8,7 +8,8 @@ const repo = config.site.repo;
 const { t } = i18n(Astro.currentLocale);
 ---
 
-<a class="stars" href={`https://github.com/${repo}`} data-repo={repo} aria-label={t("stars.aria")}>
+{/* Named by what it shows, "Star on GitHub" and the count: a separate aria-label would hide both from that name. */}
+<a class="stars" href={`https://github.com/${repo}`} data-repo={repo}>
   {/* The star spans y 0.25–14.4 of its 16×16 box: the box starts 0.67 higher, so the star sits at its middle. */}
   <svg viewBox="0 -0.67 16 16" width="14" height="14" aria-hidden="true">
     <path
@@ -80,10 +81,16 @@ const { t } = i18n(Astro.currentLocale);
   .count:empty {
     visibility: hidden;
   }
-  /* Phones: the star and the number only, next to the theme switch. */
+  /* Phones: the star and the number only, next to the theme switch. The words stay in the link's name for screen
+     readers, so they are hidden from view only, not removed. */
   @media (max-width: 860px) {
     .label {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 </style>

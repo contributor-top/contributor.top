@@ -15,7 +15,6 @@
   "about.text": "공개된 GitHub 프로필의 데이터입니다. {link}.",
   "about.source": "GitHub의 소스 코드",
   "stars.label": "GitHub에서 스타",
-  "stars.aria": "GitHub에서 contributor.top에 스타 주기",
   "theme.light": "라이트",
   "theme.dark": "다크",
   "theme.toDark": "다크 테마로 전환",

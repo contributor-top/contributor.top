@@ -41,7 +41,7 @@ const PLACEHOLDER = t("badge.placeholder");
   <p class="muted">{t("badge.intro")}</p>
 
   <div id="badge-area" data-style="flat" data-site={SITE} data-placeholder={PLACEHOLDER} data-kinds={JSON.stringify(kinds)}>
-    <div class="examples" aria-label={t("badge.examples")}>
+    <div class="examples" role="group" aria-label={t("badge.examples")}>
       {
         examples.map(([rank, kind]) => (
           <span class="preview">

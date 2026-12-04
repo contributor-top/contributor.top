@@ -15,7 +15,6 @@
   "about.text": "Дані з публічних профілів GitHub. {link}.",
   "about.source": "Вихідний код на GitHub",
   "stars.label": "Зірка на GitHub",
-  "stars.aria": "Поставити зірку contributor.top на GitHub",
   "theme.light": "Світла",
   "theme.dark": "Темна",
   "theme.toDark": "Увімкнути темну тему",

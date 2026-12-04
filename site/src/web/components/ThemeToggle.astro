@@ -1,5 +1,6 @@
 ---
-// One borderless icon that switches between Light and Dark. Light is the default.
+// One borderless icon that switches between Light and Dark. Light is the default. Its name for screen readers and
+// voice control starts with the word the button shows ("Light: Switch to dark theme"), so "click Light" finds it.
 import { i18n } from "../i18n/index.ts";
 
 const { t } = i18n(Astro.currentLocale);
@@ -9,7 +10,7 @@ const { t } = i18n(Astro.currentLocale);
   type="button"
   class="theme needs-js"
   id="theme-toggle"
-  aria-label={t("theme.toDark")}
+  aria-label={`${t("theme.light")}: ${t("theme.toDark")}`}
   data-light={t("theme.light")}
   data-dark={t("theme.dark")}
   data-to-light={t("theme.toLight")}
@@ -39,8 +40,9 @@ const { t } = i18n(Astro.currentLocale);
     const text = button.dataset;
     const sync = () => {
       const dark = root.dataset["theme"] === "dark";
-      if (label) label.textContent = (dark ? text["dark"] : text["light"]) ?? "";
-      button.setAttribute("aria-label", (dark ? text["toLight"] : text["toDark"]) ?? "");
+      const shown = (dark ? text["dark"] : text["light"]) ?? "";
+      if (label) label.textContent = shown;
+      button.setAttribute("aria-label", `${shown}: ${(dark ? text["toLight"] : text["toDark"]) ?? ""}`);
     };
     button.addEventListener("click", () => {
       const next = root.dataset["theme"] === "dark" ? "light" : "dark";

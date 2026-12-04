@@ -410,6 +410,37 @@ describe("site built from hostile data", () => {
     expect(readFileSync(join(out, "ru", "find", "index.html"), "utf8")).not.toContain('rel="alternate"');
   });
 
+  it("names its controls by what they show and announces the result of a lookup", () => {
+    const tag = (html: string, start: string) =>
+      html.slice(html.indexOf(start), html.indexOf(">", html.indexOf(start)));
+    for (const [dir, shown] of [
+      ["", "Light"],
+      ["ru", "Светлая"],
+    ] as const) {
+      const html = readFileSync(join(out, dir, "index.html"), "utf8");
+      // The theme switch shows a word: its name starts with it (WCAG 2.5.3, Label in Name).
+      const theme = tag(html, '<button type="button" class="theme');
+      expect(theme).toContain(`data-light="${shown}"`);
+      expect(theme).toContain(`aria-label="${shown}: `);
+      // The star link is named by its own text, with no other name over it.
+      const stars = html.slice(
+        html.indexOf('<a class="stars"'),
+        html.indexOf("</a>", html.indexOf('<a class="stars"')),
+      );
+      expect(stars).not.toContain("aria-label");
+      expect(stars).toMatch(/<span class="label"[^>]*>[^<]+<\/span>/);
+    }
+    // The language switch shows the language's name, or on phones its code: its name holds both.
+    const home = readFileSync(join(out, "ru", "index.html"), "utf8");
+    expect(home).toContain('<summary aria-label="Язык: Русский, RU"');
+    // The lookup page replaces its text when it finds nobody: a status, so the change is read out.
+    const find = readFileSync(join(out, "find", "index.html"), "utf8");
+    expect(tag(find, '<p id="status"')).toContain('role="status"');
+    // A label on a plain <div> names nothing: the example badges are a group.
+    const badge = readFileSync(join(out, "badge", "index.html"), "utf8");
+    expect(tag(badge, '<div class="examples"')).toMatch(/role="group"[^>]* aria-label="Examples"/);
+  });
+
   it("translates the first rows on the page and hands the browser what it needs for the rest", () => {
     const html = readFileSync(join(out, "ru", "big_land", "index.html"), "utf8");
     expect(html).toMatch(/aria-label="1 публичный коммит"/);

@@ -15,7 +15,6 @@
   "about.text": "Daten aus öffentlichen GitHub-Profilen. {link}.",
   "about.source": "Quellcode auf GitHub",
   "stars.label": "Stern auf GitHub",
-  "stars.aria": "contributor.top auf GitHub einen Stern geben",
   "theme.light": "Hell",
   "theme.dark": "Dunkel",
   "theme.toDark": "Zum dunklen Design wechseln",
