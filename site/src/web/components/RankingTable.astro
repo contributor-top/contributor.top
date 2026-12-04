@@ -19,16 +19,7 @@ const { choices, defaultTop } = sizesFor(rows.length);
 const starts = chunkStarts(rows.length);
 const { lang, locale, t, forms, country } = i18n(Astro.currentLocale);
 // Rows loaded later come in English (one fragment for every language): ranking.js puts them into this language.
-const ROW_MESSAGES: Key[] = [
-  "row.commits",
-  "row.prs",
-  "row.issues",
-  "row.reviews",
-  "row.private",
-  "row.privateShare",
-  "row.automated.ratio",
-  "row.automated.quiet",
-];
+const ROW_MESSAGES: Key[] = ["row.commits", "row.prs", "row.issues", "row.reviews", "row.private", "row.privateShare"];
 const words =
   lang === DEFAULT_LANG
     ? undefined

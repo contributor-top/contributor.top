@@ -84,8 +84,6 @@
   "row.reviews": { "one": "{n} herkese açık inceleme", "other": "{n} herkese açık inceleme" },
   "row.private": { "one": "{n} özel katkı", "other": "{n} özel katkı" },
   "row.privateShare": "%{n} özel, doğrulanamıyor (%{limit} ve üzeri işaretlenir).",
-  "row.automated.ratio": "Büyük olasılıkla otomatik: pull request, issue veya inceleme başına {ratio} commit (sınır {limit}). Dünya sıralamasında yer almıyor.",
-  "row.automated.quiet": "Büyük olasılıkla otomatik: commit'lerin %{share} kadarı yıldızı {stars} altında olan tek bir kendi deposunda (sınır %{limit}). Dünya sıralamasında yer almıyor.",
 
   "badge.title": "contributor.top rozetinizi alın",
   "badge.description": "Ülkenizdeki en aktif GitHub kullanıcıları arasındaki sıranızı gösteren bir rozeti GitHub profil README'nize ekleyin.",

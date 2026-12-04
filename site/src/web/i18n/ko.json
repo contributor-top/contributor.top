@@ -82,8 +82,6 @@
   "row.reviews": { "other": "공개 리뷰 {n}개" },
   "row.private": { "other": "비공개 기여 {n}개" },
   "row.privateShare": "{n}% 비공개, 확인 불가 ({limit}%부터 표시).",
-  "row.automated.ratio": "자동화로 보임: 풀 리퀘스트·이슈·리뷰 1건당 커밋 {ratio}개 (기준 {limit}). 세계 순위에서 제외.",
-  "row.automated.quiet": "자동화로 보임: 커밋의 {share}%가 별 {stars}개 미만인 본인 저장소 하나에 집중 (기준 {limit}%). 세계 순위에서 제외.",
 
   "badge.title": "contributor.top 배지 받기",
   "badge.description": "내 국가에서 가장 활발한 GitHub 사용자 중 내 순위를 보여 주는 배지를 GitHub 프로필 README에 추가하세요.",

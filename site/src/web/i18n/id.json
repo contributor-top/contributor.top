@@ -82,8 +82,6 @@
   "row.reviews": { "other": "{n} review publik" },
   "row.private": { "other": "{n} kontribusi privat" },
   "row.privateShare": "{n}% privat, tidak dapat diperiksa (ditandai mulai {limit}%).",
-  "row.automated.ratio": "Kemungkinan otomatis: {ratio} commit per pull request, issue, atau review (batas {limit}). Tidak masuk peringkat dunia.",
-  "row.automated.quiet": "Kemungkinan otomatis: {share}% commit di satu repositori milik sendiri dengan kurang dari {stars} bintang (batas {limit}%). Tidak masuk peringkat dunia.",
 
   "badge.title": "Dapatkan badge contributor.top Anda",
   "badge.description": "Tambahkan badge berisi peringkat Anda di antara pengguna GitHub paling aktif di negara Anda ke README profil GitHub Anda.",

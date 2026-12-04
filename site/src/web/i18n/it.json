@@ -106,8 +106,6 @@
     "other": "{n} contributi privati"
   },
   "row.privateShare": "{n}% privato, non verificabile (segnalato dal {limit}%).",
-  "row.automated.ratio": "Probabilmente automatizzato: {ratio} commit per ogni pull request, issue o review (soglia {limit}). Fuori dalla classifica mondiale.",
-  "row.automated.quiet": "Probabilmente automatizzato: il {share}% dei commit in un solo repository proprio con meno di {stars} stelle (soglia {limit}%). Fuori dalla classifica mondiale.",
 
   "badge.title": "Ottieni il tuo badge contributor.top",
   "badge.description": "Aggiungi al README del tuo profilo GitHub un badge con la tua posizione tra gli utenti GitHub più attivi del tuo paese.",
