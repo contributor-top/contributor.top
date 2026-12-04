@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, AuthError, GitHubGraphQL, OutOfTimeError, RATE_LIMIT } from "../src/collector/github.ts";
+import {
+  ApiError,
+  AuthError,
+  describeRetries,
+  GitHubGraphQL,
+  OutOfTimeError,
+  RATE_LIMIT,
+  retriesTotal,
+} from "../src/collector/github.ts";
 import { FakeGitHub, fakeClock, json } from "./fake-github.ts";
 
 const Q = `query($q: String!) { search(type: USER, query: $q, first: 0) { userCount } ${RATE_LIMIT} }`;
@@ -104,6 +112,31 @@ describe("GitHub GraphQL client", () => {
     expect((await c.query<{ search: unknown }>(Q, vars)).data).not.toBeNull();
     expect(clock.sleeps).toEqual([5000, 10_000]);
     expect(c.usage.requests).toBe(1);
+  });
+
+  it("counts the requests it had to try again, by reason", async () => {
+    const { github, client, clock } = setup();
+    await client.query(Q, vars);
+    expect(client.usage.retried).toEqual({ server: 0, network: 0, rateLimit: 0 });
+    expect(describeRetries(client.usage.retried)).toBe("");
+
+    github.queued.push({ status: 504, body: "" }, { status: 200, body: "not json" });
+    await client.query(Q, vars, { serverErrorRetries: 4 });
+    github.queued.push(json({ message: "too many" }, 429));
+    await client.query(Q, vars);
+    let failures = 1;
+    const flaky: typeof github.fetch = async (url, init) => {
+      if (failures-- > 0) throw new TypeError("fetch failed");
+      return github.fetch(url, init);
+    };
+    const other = new GitHubGraphQL({ token: async () => "t", fetch: flaky, clock });
+    await other.query(Q, vars);
+
+    expect(client.usage.retried).toEqual({ server: 2, network: 0, rateLimit: 1 });
+    expect(other.usage.retried).toEqual({ server: 0, network: 1, rateLimit: 0 });
+    expect(retriesTotal(client.usage.retried)).toBe(3);
+    expect(describeRetries(client.usage.retried)).toBe("2 server errors, 1 rate limit");
+    expect(describeRetries(other.usage.retried)).toBe("1 network error");
   });
 
   it("gives up after the allowed attempts", async () => {

@@ -21,7 +21,7 @@ import { collectCountry } from "../collector/country.ts";
 import type { CountryData } from "../collector/country-data.ts";
 import { loadCountries } from "../collector/data-dir.ts";
 import { olderThan } from "../collector/freshness.ts";
-import { AuthError, GitHubGraphQL, OutOfTimeError } from "../collector/github.ts";
+import { AuthError, describeRetries, GitHubGraphQL, OutOfTimeError, retriesTotal } from "../collector/github.ts";
 import { optoutHash } from "../collector/optout.ts";
 import { decryptHashes, encryptHashes, LIST_FILE, mentionsAny, purgeCountry } from "../collector/optout-list.ts";
 import { loadPresets } from "../collector/preset.ts";
@@ -168,12 +168,23 @@ type Line = { slug: string; result: string; minutes: string; cost: number };
 const report: Line[] = [];
 /** Errors go to the public log scrubbed. */
 const failure = (e: unknown) => `failed: ${scrub(e instanceof Error ? e.message : String(e))}`;
-/** Starts measuring a step; the returned function adds its line to the report with the time and points spent. */
+/**
+ * Starts measuring a step; the returned function adds its line to the report with the time and points spent, and
+ * with how many of its requests had to be tried again (5xx, network, rate limits), which nothing else would show.
+ */
 function measure(slug: string, client: GitHubGraphQL): (result: string) => void {
   const t0 = Date.now();
   const cost0 = client.usage.cost;
-  return (result) =>
-    report.push({ slug, result, minutes: ((Date.now() - t0) / 60_000).toFixed(1), cost: client.usage.cost - cost0 });
+  const retried0 = retriesTotal(client.usage.retried);
+  return (result) => {
+    const retried = retriesTotal(client.usage.retried) - retried0;
+    report.push({
+      slug,
+      result: retried > 0 ? `${result} · retried ${retried}` : result,
+      minutes: ((Date.now() - t0) / 60_000).toFixed(1),
+      cost: client.usage.cost - cost0,
+    });
+  };
 }
 let updated = 0;
 let failed = 0;
@@ -373,10 +384,16 @@ if (continuing) await dispatch("update.yml");
 await workflowApi("update.yml", "enable");
 
 const sum = (pick: (c: GitHubGraphQL) => number) => clients.reduce((total, c) => total + pick(c), 0);
+const retried = describeRetries({
+  server: sum((c) => c.usage.retried.server),
+  network: sum((c) => c.usage.retried.network),
+  rateLimit: sum((c) => c.usage.retried.rateLimit),
+});
 const summary = [
   `### Collector run: ${updated} updated, ${failed} failed, ${queue.length} due`,
   "",
   `${sum((c) => c.usage.requests)} requests, ${sum((c) => c.usage.cost)} points, ${((Date.now() - started) / 60_000).toFixed(0)} min` +
+    (retried ? `, retried: ${retried}` : "") +
     (left > 0 ? `, ${left} left for the next run${continuing ? " (started)" : ""}` : ""),
   "",
   "| Country | Result | Minutes | Points |",
