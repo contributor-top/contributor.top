@@ -15,7 +15,6 @@
   "about.text": "Data from public GitHub profiles. {link}.",
   "about.source": "Source on GitHub",
   "stars.label": "Star on GitHub",
-  "stars.aria": "Star contributor.top on GitHub",
   "theme.light": "Light",
   "theme.dark": "Dark",
   "theme.toDark": "Switch to dark theme",

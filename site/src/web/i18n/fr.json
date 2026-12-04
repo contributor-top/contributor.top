@@ -15,7 +15,6 @@
   "about.text": "Données issues des profils GitHub publics. {link}.",
   "about.source": "Code source sur GitHub",
   "stars.label": "Étoile sur GitHub",
-  "stars.aria": "Mettre une étoile à contributor.top sur GitHub",
   "theme.light": "Clair",
   "theme.dark": "Sombre",
   "theme.toDark": "Passer au thème sombre",

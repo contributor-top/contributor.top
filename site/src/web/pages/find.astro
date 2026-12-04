@@ -25,5 +25,6 @@ const data = {
     <script is:inline set:html={inlineScript("find", findSource)} />
   </Fragment>
   <h1>{t("find.title")}</h1>
-  <p id="status" class="muted">{t("find.looking")}</p>
+  {/* A status: when the lookup ends without a ranking to open, a screen reader says the new text. */}
+  <p id="status" class="muted" role="status">{t("find.looking")}</p>
 </Base>

@@ -11,7 +11,8 @@ const path = here === "/404/" || here === "/404.html" ? "/" : here;
 ---
 
 <details class="lang" data-prefix={prefixOf(lang)}>
-  <summary aria-label={`${t("lang.label")}: ${nameOf(lang)}`}>
+  {/* The name holds both things the button can show: the language's name, or on phones its code ("EN"). */}
+  <summary aria-label={`${t("lang.label")}: ${nameOf(lang)}, ${lang.toUpperCase()}`}>
     <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.3">
         <circle cx="8" cy="8" r="6.5"></circle>

@@ -15,7 +15,6 @@
   "about.text": "公開されているGitHubプロフィールのデータを使用しています。{link}。",
   "about.source": "GitHubのソースコード",
   "stars.label": "GitHubでスター",
-  "stars.aria": "GitHubでcontributor.topにスターを付ける",
   "theme.light": "ライト",
   "theme.dark": "ダーク",
   "theme.toDark": "ダークテーマに切り替え",

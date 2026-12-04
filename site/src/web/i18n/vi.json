@@ -15,7 +15,6 @@
   "about.text": "Dữ liệu từ hồ sơ GitHub công khai. {link}.",
   "about.source": "Mã nguồn trên GitHub",
   "stars.label": "Gắn sao trên GitHub",
-  "stars.aria": "Gắn sao cho contributor.top trên GitHub",
   "theme.light": "Sáng",
   "theme.dark": "Tối",
   "theme.toDark": "Chuyển sang giao diện tối",
