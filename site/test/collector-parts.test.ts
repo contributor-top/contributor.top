@@ -2,6 +2,7 @@ import { createVerify, generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { appBotIdentity, appJwt, installationToken } from "../src/collector/app-token.ts";
 import { breakerReasons } from "../src/collector/breaker.ts";
+import { loadConfig } from "../src/collector/config.ts";
 import type { CountryData } from "../src/collector/country-data.ts";
 import { AuthError, type FetchLike } from "../src/collector/github.ts";
 import { mentionsAny, purgeCountry } from "../src/collector/optout-list.ts";
@@ -105,6 +106,24 @@ describe("queue", () => {
       { slug: "b", reason: "stale" },
       { slug: "c", reason: "stale" },
     ]);
+  });
+
+  it("leaves room for a gap between scheduled runs: skipped by one run, in time at the next", () => {
+    // GitHub starts a scheduled run every 6 to 10 hours on most days, however often the cron asks (#201).
+    const GAP_HOURS = 12;
+    const { target_hours, min_refresh_hours } = loadConfig().freshness;
+    const one = new Map([["a", presets.get("a") as Preset]]);
+    const at = (age: number) =>
+      dueCountries({
+        presets: one,
+        existing: new Map([["a", { updatedAt: hoursAgo(age), presetChecksum: sum("a") }]]),
+        now,
+        minRefreshHours: min_refresh_hours,
+      });
+    const skipped = min_refresh_hours - 0.01;
+    expect(at(skipped)).toEqual([]);
+    expect(at(skipped + GAP_HOURS)).toEqual([{ slug: "a", reason: "stale" }]);
+    expect(skipped + GAP_HOURS).toBeLessThanOrEqual(target_hours);
   });
 
   it("serves requested countries first and as asked, and rejects unknown ones", () => {
