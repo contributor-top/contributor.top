@@ -46,7 +46,7 @@ export function reserveMs(slug: string, timings: ReadonlyMap<string, number>): n
 export const fitsBefore = (now: number, deadline: number, reserve: number): boolean => now + reserve <= deadline;
 
 /**
- * Whether the run should start the next one itself instead of waiting for the hourly cron, which GitHub often
+ * Whether the run should start the next one itself instead of waiting for the cron, most of whose runs GitHub
  * drops. `left` counts the countries due at the end of the run that it did not try: no time left for them, or due
  * only since it started. A country that failed or was held back stays due too, but chaining on it would collect it
  * again and again; the cron retries those. A run that updated nothing does not chain either, so a broken setup

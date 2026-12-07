@@ -379,7 +379,7 @@ const left = due().filter((item) => !finished.has(item.slug)).length;
 const continuing = publish && shouldContinue({ left, updated });
 if (continuing) await dispatch("update.yml");
 // GitHub disables a public repository's scheduled workflows after 60 days without activity. Once every country is
-// fresh, only the hourly cron starts the next cycle, so a disabled schedule would stop collection silently (and the
+// fresh, only the cron starts the next cycle, so a disabled schedule would stop collection silently (and the
 // stale-data alert, which runs after collection, with it). Enabling it again after every run keeps it alive.
 await workflowApi("update.yml", "enable");
 
