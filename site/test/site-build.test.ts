@@ -381,6 +381,29 @@ describe("site built from hostile data", () => {
     expect(sitemap.filter((loc) => /[/](all|commits)[/]$/.test(loc ?? ""))).toEqual([]);
   });
 
+  it("keeps a country's description within what a search result shows, in every language", () => {
+    const description = (file: string) =>
+      readFileSync(file, "utf8")
+        .match(/<meta name="description" content="([^"]*)"/)?.[1]
+        ?.replaceAll(/&#?\w+;/g, "'") ?? "";
+    // The main rankings: the pages search results show.
+    const pages = documents().filter((f) => /(big_land|cote_divoire|congo_kinshasa)[/]index[.]html$/.test(f));
+    expect(pages.length).toBe(45);
+    for (const file of pages) {
+      const text = description(file);
+      // Longer only where the sentence alone is (one wordy language, a long country name): then it names nobody.
+      if ([...text].length > 155) expect(text, file).not.toMatch(/big-1|farm-bot|octo-cat/i);
+    }
+    const fitting = pages.filter((file) => [...description(file)].length <= 155);
+    expect(fitting.length).toBeGreaterThanOrEqual(44);
+    // The first three people and the day of the update, without its time.
+    const english = description(join(out, "big_land", "index.html"));
+    expect(english).toMatch(
+      /^Top 300 developers in Big Land .*: big-1, big-2, big-3 and more[.] Updated \d+ \w+ 20\d\d[.]$/,
+    );
+    expect(english).not.toContain("UTC");
+  });
+
   it("titles a ranking the way people search for it, without the site name after it", () => {
     const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
     expect(page("big_land")).toContain("<title>Top GitHub users in Big Land</title>");
