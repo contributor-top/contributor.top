@@ -5,6 +5,7 @@ import RankingHead from "../../components/RankingHead.astro";
 import RankingTable from "../../components/RankingTable.astro";
 import { i18n, parts } from "../../i18n/index.ts";
 import Base from "../../layouts/Base.astro";
+import { fitDescription } from "../../lib/description.ts";
 import { type CountryEntry, config, countryEntries, rowsBase, TAB_PATHS, TABS, tabHref } from "../../lib/site.ts";
 
 export const getStaticPaths = (() =>
@@ -17,7 +18,7 @@ export const getStaticPaths = (() =>
 
 type Props = { entry: CountryEntry; tab: Tab };
 const { entry, tab } = Astro.props;
-const { t, href, dateTime, country: nameOf } = i18n(Astro.currentLocale);
+const { t, href, dateTime, day, country: nameOf } = i18n(Astro.currentLocale);
 const data = entry.data;
 const country = nameOf(entry);
 
@@ -30,15 +31,20 @@ const pageTitle = !data
   : tab === "public"
     ? t("country.pageTitle", { country })
     : t("country.pageTitleBy", { country, what });
-const top3 = data?.tabs[tab].slice(0, 3).map((r) => r.login) ?? [];
-const description = data
-  ? t("country.description", {
-      n: data.tabs[tab].length,
+// What a search result shows under the title: as many of the first three people as fit there, and the day of the
+// update without its time (#209).
+const describe = (updatedAt: string, count: number) =>
+  fitDescription(data?.tabs[tab].slice(0, 3).map((r) => r.login) ?? [], (logins) =>
+    t("country.description", {
+      n: count,
       country,
       what,
-      top: top3.length ? t("country.top", { logins: top3.join(", ") }) : "",
-      date: dateTime(data.updatedAt),
-    })
+      top: logins.length ? t("country.top", { logins: logins.join(", ") }) : "",
+      date: day(updatedAt),
+    }),
+  );
+const description = data
+  ? describe(data.updatedAt, data.tabs[tab].length)
   : t("country.collectingDescription", { country });
 const url = new URL(href(tabHref(entry.slug, tab)), Astro.site).href;
 const more = rowsBase(`${entry.slug}/${tab}`);
