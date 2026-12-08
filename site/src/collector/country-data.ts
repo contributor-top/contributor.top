@@ -32,15 +32,6 @@ const ranking = z.array(row).superRefine((rows, ctx) => {
   }
 });
 
-/** Characters a stored display name never has: control characters, line breaks and bidi overrides. */
-const UNSAFE = /[\p{Cc}\p{Zl}\p{Zp}\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/u;
-const MAX_NAME = 100;
-
-const displayNameText = z
-  .string()
-  .min(1)
-  .refine((s) => !UNSAFE.test(s) && s.trim() === s && [...s].length <= MAX_NAME, "not a clean display name");
-
 const breakdown = z
   .object({
     commits: z.number().int().min(0),
@@ -78,11 +69,6 @@ export const countryDataSchema = z
       .optional(),
     tabs: z.object({ public: ranking, all: ranking, commits: ranking }).strict(),
     breakdown: z.record(z.string().regex(/^-?\d+$/), breakdown),
-    /**
-     * GitHub display names by ID, in files collected while the site showed them (Nov 2026). No longer collected or
-     * shown: accepted only so that older files stay valid; each country loses them at its next collection.
-     */
-    names: z.record(z.string().regex(/^-?\d+$/), displayNameText).optional(),
   })
   .strict();
 

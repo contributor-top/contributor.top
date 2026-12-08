@@ -119,15 +119,6 @@ function purge(slug: string, data: CountryData, ids: ReadonlySet<number>): void 
   writeCountry(purged);
   privacyChanged = true;
 }
-// Display names are no longer stored: files collected while the site showed them lose them now, not only at their
-// country's next collection (which, for a country that keeps failing, might not come).
-for (const [slug, data] of countries) {
-  if (!data.names) continue;
-  const { names: _, ...rest } = data;
-  countries.set(slug, rest);
-  writeCountry(rest);
-  privacyChanged = true;
-}
 // Everyone on the opt-out list leaves the published data now, however they were added (status or by hand).
 for (const [slug, data] of countries) {
   const ids = new Set(

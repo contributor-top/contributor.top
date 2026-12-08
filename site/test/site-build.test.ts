@@ -86,8 +86,6 @@ beforeAll(() => {
   Object.assign(ci.breakdown, {
     12: { commits: 30000, prs: 0, issues: 0, reviews: 0, private: 0, quiet: 0, popular: 29000 },
   });
-  // A display name, as files collected in Nov 2026 still carry: valid, but shown nowhere.
-  Object.assign(ci, { names: { "11": "<b>Octo</b> & Cat" } });
   const cd = country("congo_kinshasa", "Congo (Kinshasa)", [row(1, "octo-cat", 11, 90)]);
   writeFileSync(join(dataDir, "countries", "cote_divoire.json"), JSON.stringify(ci));
   writeFileSync(join(dataDir, "countries", "congo_kinshasa.json"), JSON.stringify(cd));
@@ -140,14 +138,6 @@ describe("site built from hostile data", () => {
     expect(readFileSync(join(out, "cote_divoire", "index.html"), "utf8")).toMatch(
       /<span[^>]*>Updated <time datetime="2026-10-28T12:00:00\.000Z"[^>]*>[^<]+<\/time><\/span>/,
     );
-  });
-
-  it("shows no display names, even from older files that carry them", () => {
-    for (const file of files(out).filter((f) => f.endsWith(".html") || f.endsWith(".json"))) {
-      const text = readFileSync(file, "utf8");
-      expect(text, file).not.toContain("Octo</b>");
-      expect(text, file).not.toContain("Octo&lt;/b&gt;");
-    }
   });
 
   it("emits valid JSON-LD and API files", () => {
