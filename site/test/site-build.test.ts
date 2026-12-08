@@ -341,6 +341,30 @@ describe("site built from hostile data", () => {
     expect(list.itemListElement[0].position).toBe(1);
   });
 
+  it("leads the breadcrumbs of a tab through the country's main page", () => {
+    const trail = (path: string) => {
+      const html = readFileSync(join(out, path, "index.html"), "utf8");
+      const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? "{}");
+      const crumbs = ld["@graph"].find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
+      return crumbs.itemListElement.map((item: { name: string; item: string }) => [item.name, item.item]);
+    };
+    const site = "https://contributor.top";
+    expect(trail("big_land")).toEqual([
+      ["Countries", `${site}/`],
+      ["Big Land", `${site}/big_land/`],
+    ]);
+    expect(trail("big_land/commits")).toEqual([
+      ["Countries", `${site}/`],
+      ["Big Land", `${site}/big_land/`],
+      ["Commits", `${site}/big_land/commits/`],
+    ]);
+    expect(trail("ru/big_land/all").map(([, item]: [string, string]) => item)).toEqual([
+      `${site}/ru/`,
+      `${site}/ru/big_land/`,
+      `${site}/ru/big_land/all/`,
+    ]);
+  });
+
   it("titles a ranking the way people search for it, without the site name after it", () => {
     const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
     expect(page("big_land")).toContain("<title>Top GitHub users in Big Land</title>");

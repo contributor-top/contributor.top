@@ -41,6 +41,7 @@ const description = data
     })
   : t("country.collectingDescription", { country });
 const url = new URL(href(tabHref(entry.slug, tab)), Astro.site).href;
+const countryUrl = new URL(href(tabHref(entry.slug, "public")), Astro.site).href;
 const more = rowsBase(`${entry.slug}/${tab}`);
 // Dataset helps Google Dataset Search; ItemList and breadcrumbs describe the page itself.
 const jsonLd = data
@@ -73,7 +74,9 @@ const jsonLd = data
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: t("nav.countries"), item: new URL(href("/"), Astro.site).href },
-            { "@type": "ListItem", position: 2, name: country, item: url },
+            // The country is its main ranking; another tab is one step further (#205).
+            { "@type": "ListItem", position: 2, name: country, item: countryUrl },
+            ...(tab === "public" ? [] : [{ "@type": "ListItem", position: 3, name: t(`tab.${tab}`), item: url }]),
           ],
         },
       ],
