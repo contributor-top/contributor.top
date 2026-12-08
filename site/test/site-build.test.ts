@@ -426,6 +426,22 @@ describe("site built from hostile data", () => {
     expect(readFileSync(join(out, "ru", "find", "index.html"), "utf8")).not.toContain('rel="alternate"');
   });
 
+  it("names every page with its trailing slash, wherever it points at one", () => {
+    // GitHub Pages answers /badge with a redirect to /badge/. A link, canonical, hreflang, og:url, structured-data
+    // URL or sitemap entry without the slash would send every visitor and crawler through it (#208).
+    const isPage = (path: string) => !/[.][a-z0-9]+$/.test(path);
+    const slashless = (text: string) =>
+      [...text.matchAll(/(?:href="|https:[/][/]contributor[.]top)([/][^"<>\s?#]*)/g)]
+        .map((m) => m[1] ?? "")
+        .filter((path) => isPage(path) && !path.endsWith("/"));
+    const pages = files(out).filter((f) => f.endsWith(".html"));
+    expect(pages.length).toBeGreaterThan(100);
+    for (const file of pages) expect(slashless(readFileSync(file, "utf8")), file).toEqual([]);
+    expect(slashless(readFileSync(join(out, "sitemap.xml"), "utf8"))).toEqual([]);
+    expect(slashless('<a href="/badge">')).toEqual(["/badge"]);
+    expect(slashless("https://contributor.top/ru/world")).toEqual(["/ru/world"]);
+  });
+
   it("names its controls by what they show and announces the result of a lookup", () => {
     const tag = (html: string, start: string) =>
       html.slice(html.indexOf(start), html.indexOf(">", html.indexOf(start)));
