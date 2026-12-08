@@ -26,6 +26,9 @@
     "setup-repo": "tsx src/scripts/setup-repo.ts",
     "collect": "tsx src/scripts/collect.ts",
     "freshness": "tsx src/scripts/freshness.ts",
+    "optout:hash": "tsx src/scripts/optout-hash.ts",
+    "optout:manual": "tsx src/scripts/optout-manual.ts",
+    "data:restore": "tsx src/scripts/restore-data.ts",
     "supply-chain": "lockfile-lint --path package-lock.json --type npm --allowed-hosts npm --validate-https --validate-integrity && (npm audit signatures || (sleep 30 && npm audit signatures) || (sleep 90 && npm audit signatures))",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run knip && npm run validate && npm run schemas:check && npm test && npm run build && npm run privacy-check"
   },

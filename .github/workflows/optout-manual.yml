@@ -1,0 +1,44 @@
+name: optout-manual
+
+on:
+  workflow_dispatch:
+    inputs:
+      hash:
+        description: HMAC-SHA256 hash printed by npm run optout:hash (64 lowercase hex characters)
+        type: string
+        required: true
+
+permissions: {}
+
+# A removal should not wait hours behind a collector. Both sides handle a rejected push by resetting and rewriting.
+concurrency:
+  group: optout-manual
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  optout:
+    name: optout
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: collector
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: site/.nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Add the hash and start an update
+        run: npm run optout:manual
+        env:
+          OPTOUT_HASH: ${{ inputs.hash }}
+          COLLECTOR_APP_ID: ${{ vars.COLLECTOR_APP_ID }}
+          COLLECTOR_APP_KEY: ${{ secrets.COLLECTOR_APP_KEY }}
+          OPTOUT_KEY: ${{ secrets.OPTOUT_KEY }}

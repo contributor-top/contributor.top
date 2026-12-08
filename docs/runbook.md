@@ -1,6 +1,6 @@
 # Runbook
 
-Operational notes for maintainers. Steps that depend on workflows not built yet are marked _(planned)_.
+Operational notes for maintainers.
 
 ## First setup
 
@@ -53,17 +53,25 @@ deployment. Usually a deployment takes 10 seconds to 2 minutes. The site holds a
   snapshot, and a merged pull request a new commit; either deploys. The site keeps serving the last successful
   deployment meanwhile.
 
-## Bad data was published _(planned)_
+## Bad data was published
 
-Restore the previous data with the `data-prev` branch, then run the collector for the affected country with `force`.
+1. Run **restore-data** with `confirm=restore` (`gh workflow run restore-data.yml -f confirm=restore`). It replaces the
+   `data` branch with a fresh commit of `data-prev` and starts a deploy. If `data-prev` equals the current data, there
+   is no earlier snapshot to restore: the last run started with an opt-out and deliberately did not keep the old one.
+   The run shares the collector's concurrency group; if a scheduled run replaces it while it waits, dispatch it again.
+2. If the affected country is still wrong, run **update** manually with `countries=<slug>` and `force=true`, then let
+   the next deploy publish it.
 
 ## Manual removal request
 
 1. Check that the request comes from the account owner.
-2. `npm run optout:hash -- <login>` locally (needs the backup of `OPTOUT_KEY`) _(planned)_. The list on the `optout`
-   branch (`list.enc`) is encrypted with a key derived from `OPTOUT_KEY`: without the key backup it cannot be read or
-   edited, and the collector stops rather than start from an empty list.
-3. Run `optout-manual` with the hash only — never the login or ID: workflow inputs are public.
+2. On a machine with the `OPTOUT_KEY` backup, put the key in the environment (not on the command line), then run
+   `npm run optout:hash -- <login>`. It prints only the 64-character HMAC of the account ID; the login and the ID stay
+   local.
+3. Run **optout-manual** with the hash only: `gh workflow run optout-manual.yml -f hash=<hash>`. Workflow inputs are
+   public, so never pass a login or a numeric ID. The workflow re-encrypts `list.enc`, pushes the `optout` branch and
+   starts an update; the next collector run purges the account from the data branch. If collection is paused
+   (`COLLECT_ENABLED` is not `true`), the hash stays on the branch and applies when collection resumes.
 
 ## Spam wave
 
