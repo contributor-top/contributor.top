@@ -82,7 +82,6 @@ export function purgeCountry(data: CountryData, ids: ReadonlySet<number>): Count
     ...data,
     tabs,
     breakdown: others(data.breakdown),
-    ...(data.names && { names: others(data.names) }),
   });
 }
 

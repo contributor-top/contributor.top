@@ -29,14 +29,7 @@ describe("country data schema", () => {
     };
     expect(countryDataSchema.safeParse(leaking).success).toBe(false);
     expect(countryDataSchema.safeParse({ ...country("x", "X", []), email: "a@b.c" }).success).toBe(false);
-  });
-
-  it("still accepts the clean display names of older files, and nothing else in their place", () => {
-    const named = (names: Record<string, string>) =>
-      countryDataSchema.safeParse({ ...country("xx", "Xx", [row(1, "a", 1)]), names }).success;
-    expect(named({ "1": "Ada Lovelace" })).toBe(true);
-    for (const bad of ["", " Ada", "Ada\u202E", "Ada\nLovelace", "a".repeat(101)])
-      expect(named({ "1": bad })).toBe(false);
+    expect(countryDataSchema.safeParse({ ...country("x", "X", []), names: { "1": "Ada" } }).success).toBe(false);
   });
 
   it("reports the broken file", () => {
