@@ -16,8 +16,7 @@ export const GET: APIRoute = () => {
     { loc: "/privacy/" },
   ];
   // "Collecting" pages are thin; they join the sitemap once they have data. Only the main ranking of a country is
-  // listed: the other tabs rank the same people differently, so they would ask a young site's small crawl budget for
-  // near-duplicates (#180). They stay indexable and reachable through the tab links on every page.
+  // listed: the other tabs rank the same people differently and are noindex (#180, #207).
   for (const { slug, data } of collected) pages.push({ loc: tabHref(slug, "public"), lastmod: data.updatedAt });
   const body = LANGS.flatMap((lang) =>
     pages.map(
