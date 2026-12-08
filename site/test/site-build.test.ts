@@ -11,7 +11,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { LOGIN, SLUG } from "../src/collector/patterns.ts";
 import { inlineScript } from "../src/web/lib/inline.ts";
@@ -24,6 +24,9 @@ const root = mkdtempSync(join(cache, "ct-site-"));
 const out = join(root, "dist");
 const presetsDir = join(root, "presets");
 const dataDir = join(root, "data");
+/** Countries with a fixture and a description to check; every one is built in every language. */
+const describedCountries = ["big_land", "cote_divoire", "congo_kinshasa"];
+const languages = readdirSync(join("src", "web", "i18n")).filter((f) => f.endsWith(".json")).length;
 
 const row = (rank: number, login: string, id: number, contributions: number) => ({ rank, login, id, contributions });
 const country = (slug: string, title: string, rows: ReturnType<typeof row>[]) => ({
@@ -386,16 +389,19 @@ describe("site built from hostile data", () => {
       readFileSync(file, "utf8")
         .match(/<meta name="description" content="([^"]*)"/)?.[1]
         ?.replaceAll(/&#?\w+;/g, "'") ?? "";
-    // The main rankings: the pages search results show.
-    const pages = documents().filter((f) => /(big_land|cote_divoire|congo_kinshasa)[/]index[.]html$/.test(f));
-    expect(pages.length).toBe(45);
+    // The main rankings: the pages search results show. Native separators: this runs on Windows too.
+    const pages = documents().filter((f) => {
+      const parts = f.split(sep);
+      return parts.at(-1) === "index.html" && describedCountries.includes(parts.at(-2) ?? "");
+    });
+    expect(pages.length).toBe(describedCountries.length * languages);
     for (const file of pages) {
       const text = description(file);
       // Longer only where the sentence alone is (one wordy language, a long country name): then it names nobody.
       if ([...text].length > 155) expect(text, file).not.toMatch(/big-1|farm-bot|octo-cat/i);
     }
     const fitting = pages.filter((file) => [...description(file)].length <= 155);
-    expect(fitting.length).toBeGreaterThanOrEqual(44);
+    expect(fitting.length).toBeGreaterThanOrEqual(pages.length - 1);
     // The first three people and the day of the update, without its time.
     const english = description(join(out, "big_land", "index.html"));
     expect(english).toMatch(
