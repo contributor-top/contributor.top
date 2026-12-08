@@ -18,6 +18,8 @@ export class BranchStore {
     private readonly repo: string,
     private readonly token: (() => Promise<string>) | null,
     private readonly identity: Identity | null,
+    /** A local remote for tests; production uses GitHub. */
+    private readonly remote: string | null = null,
   ) {}
 
   private async env(): Promise<NodeJS.ProcessEnv> {
@@ -84,7 +86,7 @@ export class BranchStore {
     if (!existsSync(join(this.dir, ".git"))) {
       mkdirSync(this.dir, { recursive: true });
       await this.git(["init", "-q"]);
-      await this.git(["remote", "add", "origin", `https://github.com/${this.repo}.git`]);
+      await this.git(["remote", "add", "origin", this.remote ?? `https://github.com/${this.repo}.git`]);
     }
     const found = await this.run(["ls-remote", "--exit-code", "--heads", "origin", this.branch]);
     if (found === 2) {
@@ -129,6 +131,27 @@ export class BranchStore {
       await this.commit(message);
     }
     if (this.pending) throw new Error(`could not push to ${this.branch}`);
+  }
+
+  /**
+   * Replaces the branch with another branch's snapshot, for a rollback. A new empty commit gives the restored tree a
+   * name Pages has not deployed before: reusing the old snapshot's SHA can make a deployment hang or be skipped.
+   */
+  async restoreFrom(branch: string, message: string): Promise<void> {
+    const head = this.head();
+    await this.git(["fetch", "-q", "--depth=1", "origin", branch]);
+    await this.git(["checkout", "-q", "-f", "-B", this.branch, "FETCH_HEAD"]);
+    await this.git(["commit", "-q", "--allow-empty", "-m", message]);
+    const restored = this.head();
+    await this.git([
+      "push",
+      "-q",
+      `--force-with-lease=refs/heads/${this.branch}:${head}`,
+      "origin",
+      `${restored}:refs/heads/${this.branch}`,
+    ]);
+    this.startSha = restored;
+    this.pending = false;
   }
 
   /**

@@ -1,0 +1,42 @@
+name: restore-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type restore to replace the data branch with data-prev
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: github-api
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  restore:
+    name: restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: collector
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: site/.nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Restore the data branch and start a deploy
+        run: npm run data:restore
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          COLLECTOR_APP_ID: ${{ vars.COLLECTOR_APP_ID }}
+          COLLECTOR_APP_KEY: ${{ secrets.COLLECTOR_APP_KEY }}
