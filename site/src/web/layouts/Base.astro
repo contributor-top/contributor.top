@@ -13,7 +13,10 @@ import themeInitSource from "../scripts/theme-init.js?raw";
 type Props = {
   title: string;
   description?: string | undefined;
-  /** Thin or utility pages (404, a country still collecting data) stay out of search results. */
+  /**
+   * Thin, utility or near-duplicate pages (404, a country still collecting data, the all and commits tabs) stay out
+   * of search results: no canonical or hreflang links either, which are for pages a search engine may show.
+   */
   noindex?: boolean;
   /** schema.org structured data for this page. */
   jsonLd?: Record<string, unknown> | undefined;
