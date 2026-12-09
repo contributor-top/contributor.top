@@ -1,5 +1,9 @@
 # contributor.top
 
+<p align="center">
+  <a href="https://contributor.top"><img src=".github/demo.gif" alt="contributor.top: country rankings of the most active GitHub users, and a rank badge for your profile README" width="840"></a>
+</p>
+
 The most active GitHub users by country, ranked by public contributions over the last 12 months.
 
 **Site:** https://contributor.top · **How it works:** [methodology](https://contributor.top/methodology/) ·
