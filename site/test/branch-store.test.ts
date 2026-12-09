@@ -123,6 +123,28 @@ describe("BranchStore", { timeout: 30_000 }, () => {
     expect(show(bare, "data-prev", "file.txt")).toBe("three");
   });
 
+  it("tells whether two branches hold the same tree", async () => {
+    const { store } = setup();
+    const first = store();
+    await first.prepare();
+    write(first, "one");
+    await first.commit("one");
+    await first.push(() => write(first, "one"), "one");
+    expect(await first.sameTree("data", "missing")).toBe(false);
+    expect(await first.sameTree("data", "data")).toBe(true);
+    await first.squash("snapshot 1", "data-prev", true);
+    // The first snapshot has no earlier one to keep: data-prev is data.
+    expect(await first.sameTree("data", "data-prev")).toBe(true);
+
+    const second = store("second");
+    await second.prepare();
+    write(second, "two");
+    await second.commit("two");
+    await second.push(() => write(second, "two"), "two");
+    await second.squash("snapshot 2", "data-prev", true);
+    expect(await second.sameTree("data", "data-prev")).toBe(false);
+  });
+
   it("stops instead of starting from nothing when the remote cannot be read", async () => {
     const root = mkdtempSync(join(tmpdir(), "ct-branch-"));
     roots.push(root);
