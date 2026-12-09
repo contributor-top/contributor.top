@@ -60,5 +60,3 @@ Verwende sie für Open-Source-Forschung, Statistiken und Community-Projekte. Ver
 ## Aktualisierungen
 
 Die Länder werden nacheinander aktualisiert, das am längsten nicht aktualisierte zuerst. Jede Länderseite zeigt, wann sie zuletzt aktualisiert wurde.
-
-Inspiriert von [committers.top](https://committers.top).

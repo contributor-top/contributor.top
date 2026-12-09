@@ -60,5 +60,3 @@ Hãy dùng chúng cho nghiên cứu mã nguồn mở, thống kê và dự án c
 ## Cập nhật
 
 Các quốc gia được cập nhật lần lượt, quốc gia lâu chưa được cập nhật nhất được ưu tiên trước. Trang của mỗi quốc gia hiển thị thời điểm cập nhật gần nhất.
-
-Lấy cảm hứng từ [committers.top](https://committers.top).

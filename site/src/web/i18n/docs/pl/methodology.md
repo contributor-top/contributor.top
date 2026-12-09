@@ -60,5 +60,3 @@ Używaj ich do badań nad open source, statystyk i projektów społecznościowyc
 ## Aktualizacje
 
 Kraje są aktualizowane po kolei, zaczynając od tych, które najdłużej nie były aktualizowane. Na stronie każdego kraju widać, kiedy został ostatnio zaktualizowany.
-
-Zainspirowane przez [committers.top](https://committers.top).

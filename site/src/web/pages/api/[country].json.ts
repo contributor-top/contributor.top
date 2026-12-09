@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { type CollectedEntry, collected, SITE } from "../../lib/site.ts";
 
-/** Machine-readable ranking per country (like committers.top's rank_only), served as static JSON. */
+/** Machine-readable ranking per country, served as static JSON. */
 export const getStaticPaths = (() =>
   collected.map((entry) => ({ params: { country: entry.slug }, props: { entry } }))) satisfies GetStaticPaths;
 

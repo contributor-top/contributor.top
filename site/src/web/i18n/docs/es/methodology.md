@@ -60,5 +60,3 @@ Cada ranking también está disponible en JSON: [`/api/index.json`](/api/index.j
 ## Actualizaciones
 
 Los países se actualizan uno tras otro, empezando por el que lleva más tiempo sin actualizarse. La página de cada país muestra cuándo se actualizó por última vez.
-
-Inspirado en [committers.top](https://committers.top).

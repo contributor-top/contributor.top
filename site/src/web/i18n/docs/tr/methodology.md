@@ -60,5 +60,3 @@ Bunları açık kaynak araştırmaları, istatistikler ve topluluk projeleri iç
 ## Güncellemeler
 
 Ülkeler sırayla güncellenir; en uzun süredir güncellenmemiş olan önce gelir. Her ülke sayfası en son ne zaman güncellendiğini gösterir.
-
-[committers.top](https://committers.top) projesinden esinlenilmiştir.

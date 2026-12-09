@@ -60,5 +60,3 @@ Use-os para pesquisas sobre código aberto, estatísticas e projetos comunitári
 ## Atualizações
 
 Os países são atualizados um após o outro, começando pelo que está há mais tempo sem atualização. A página de cada país mostra quando ela foi atualizada pela última vez.
-
-Inspirado no [committers.top](https://committers.top).

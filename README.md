@@ -5,8 +5,9 @@ The most active GitHub users by country, ranked by public contributions over the
 **Site:** https://contributor.top · **How it works:** [methodology](https://contributor.top/methodology/) ·
 **Privacy and opt-out:** [privacy](https://contributor.top/privacy/)
 
-Inspired by [committers.top](https://committers.top). Rewritten from scratch with fresh data every 48 hours, a
-transparent methodology and a simple way to opt out.
+An independent country ranking, rewritten from scratch with fresh data every 48 hours, a transparent methodology
+and a simple way to opt out. The location lists and icons are credited in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Add your country or city
 
