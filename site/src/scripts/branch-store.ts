@@ -154,6 +154,23 @@ export class BranchStore {
     this.pending = false;
   }
 
+  /** The tree a branch points to on GitHub, or null when the branch does not exist. */
+  async treeOf(branch: string): Promise<string | null> {
+    const found = await this.run(["ls-remote", "--exit-code", "--heads", "origin", branch]);
+    if (found === 2) return null;
+    if (found !== 0) throw new Error(`cannot read the ${branch} branch from GitHub`);
+    await this.git(["fetch", "-q", "--depth=1", "origin", branch]);
+    return execFileSync("git", ["-C", this.dir, "rev-parse", "FETCH_HEAD^{tree}"], { encoding: "utf8" }).trim();
+  }
+
+  /** Whether two branches hold the same tree: a restore from one to the other would change nothing. */
+  async sameTree(a: string, b: string): Promise<boolean> {
+    const first = await this.treeOf(a);
+    if (first === null) return false;
+    const second = await this.treeOf(b);
+    return second !== null && first === second;
+  }
+
   /**
    * Replaces the branch history with one commit of its current files, so the repository does not grow by a
    * full snapshot per country update. The snapshot this run started from becomes `previous` for rollbacks,

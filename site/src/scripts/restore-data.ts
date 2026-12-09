@@ -21,11 +21,17 @@ const store = new BranchStore(env["DATA_DIR"] ?? "../.data", "data", repo, token
 await store.prepare();
 
 const from = env["RESTORE_FROM"] ?? "data-prev";
-await store.restoreFrom(from, `data: restore from ${from}`);
+if (await store.sameTree("data", from)) {
+  // A no-op here usually means data-prev was never refreshed; fail instead of starting a pointless deploy.
+  console.error(`${from} has the same content as data; nothing to restore.`);
+  process.exitCode = 1;
+} else {
+  await store.restoreFrom(from, `data: restore from ${from}`);
 
-try {
-  await workflowApi(repo, token, "deploy.yml", "dispatches");
-  console.log(`data restored from ${from}; deploy started`);
-} catch (e) {
-  console.log(`data restored from ${from}; deploy dispatch failed: ${e instanceof Error ? e.message : String(e)}`);
+  try {
+    await workflowApi(repo, token, "deploy.yml", "dispatches");
+    console.log(`data restored from ${from}; deploy started`);
+  } catch (e) {
+    console.log(`data restored from ${from}; deploy dispatch failed: ${e instanceof Error ? e.message : String(e)}`);
+  }
 }
