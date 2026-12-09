@@ -60,5 +60,3 @@ Gunakan data ini untuk riset open source, statistik, dan proyek komunitas. Janga
 ## Pembaruan
 
 Negara diperbarui satu per satu, dimulai dari yang paling lama tidak diperbarui. Setiap halaman negara menampilkan kapan terakhir kali diperbarui.
-
-Terinspirasi oleh [committers.top](https://committers.top).

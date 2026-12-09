@@ -60,5 +60,3 @@ Usali per ricerche sull'open source, statistiche e progetti della community. Non
 ## Aggiornamenti
 
 I paesi vengono aggiornati uno dopo l'altro, a partire da quello aggiornato meno di recente. Ogni pagina di paese mostra quando è stata aggiornata l'ultima volta.
-
-Ispirato a [committers.top](https://committers.top).

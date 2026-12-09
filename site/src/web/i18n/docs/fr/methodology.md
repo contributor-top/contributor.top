@@ -60,5 +60,3 @@ Utilisez-les pour de la recherche sur l'open source, des statistiques et des pro
 ## Mises à jour
 
 Les pays sont mis à jour l'un après l'autre, en commençant par celui dont la dernière mise à jour est la plus ancienne. Chaque page de pays indique la date de sa dernière mise à jour.
-
-Inspiré par [committers.top](https://committers.top).
