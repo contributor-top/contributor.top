@@ -42,14 +42,19 @@ function readList(): string | null {
 }
 const write = (hashes: ReadonlySet<string>) => writeFileSync(file, encryptHashes(hashes, key));
 
-const text = readList();
-const hashes = text === null ? new Set<string>() : decryptHashes(text, key);
-hashes.add(hash);
-write(hashes);
+/** Re-reads the list after a rejected push and adds the one hash on top: hashes the collector added meanwhile survive. */
+function writeWithHash(): void {
+  const text = readList();
+  const hashes = text === null ? new Set<string>() : decryptHashes(text, key);
+  hashes.add(hash);
+  write(hashes);
+}
+
+writeWithHash();
 
 const message = "optout: manual removal";
 await store.commit(message);
-await store.push(() => write(hashes), message);
+await store.push(writeWithHash, message);
 await store.squash(`optout: snapshot ${new Date().toISOString()}`, null, false);
 
 try {

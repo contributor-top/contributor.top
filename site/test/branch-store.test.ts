@@ -70,6 +70,27 @@ describe("BranchStore", { timeout: 30_000 }, () => {
     expect(show(bare, "data", "file.txt")).toBe("second");
   });
 
+  it("lets a rewrite re-read the branch after a rejected push", async () => {
+    const { bare, store } = setup();
+    const first = store("first");
+    const second = store("second");
+    await first.prepare();
+    await second.prepare(); // an orphan too: its push will race the first one
+
+    write(first, "one");
+    await first.commit("one");
+    await first.push(() => write(first, "one"), "one");
+
+    write(second, "two");
+    await second.commit("two");
+    await second.push(() => {
+      // After the reset the working copy is GitHub's version: read it and merge, don't overwrite it.
+      const current = readFileSync(join(second.dir, "file.txt"), "utf8").trim();
+      write(second, `${current}+two`);
+    }, "two");
+    expect(show(bare, "data", "file.txt")).toBe("one+two");
+  });
+
   it("restores the branch from another snapshot and can drop the older one", async () => {
     const { bare, store } = setup();
     const first = store("first");
