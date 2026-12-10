@@ -1,0 +1,8 @@
+{
+  "name": "contributor-top-demo-gif",
+  "private": true,
+  "type": "module",
+  "description": "Generator of the contributor.top README demo GIF",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "playwright-core": "1.65.1" }
+}
