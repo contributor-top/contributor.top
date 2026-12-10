@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>contributor.top demo scenes</title>
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="reel-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0 0"/></filter><filter id="roll-blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+
+  <!-- 1. Intro -->
+  <section class="scene" id="s-intro">
+    <div class="brand" id="i-brand">
+      <span class="mark" id="i-mark"></span>
+      <span class="word" id="i-word">contributor<b>.top</b></span>
+    </div>
+    <p class="tagline" id="i-tag">The most active GitHub users, <b>by country</b></p>
+    <div class="field" id="i-field"></div>
+  </section>
+
+  <!-- 2. Rankings -->
+  <section class="scene" id="s-rank">
+    <div class="eyebrow" id="r-eyebrow">Country rankings</div>
+    <h1 id="r-head"><span id="r-line1"><span id="r-count">150</span> countries.</span><br><span id="r-line2">150 <b>leaderboards.</b></span></h1>
+    <p class="sub" id="r-sub">Ranked by public contributions over the last 12 months.</p>
+    <ul id="r-checks">
+      <li><i class="tick"></i>Public contributions</li>
+      <li><i class="tick"></i>All contributions</li>
+      <li><i class="tick"></i>Commits</li>
+    </ul>
+    <div class="card" id="r-card">
+      <div class="card-head">
+        <div id="r-reel"><div id="r-strip"></div></div>
+        <span class="meta" id="r-meta">Updated today · top 256</span>
+      </div>
+      <div class="tabs" id="r-tabs">
+        <span>Public contributions</span><span>All contributions</span><span>Commits</span>
+        <i id="r-underline"></i>
+      </div>
+      <div id="r-slots"></div>
+      <div id="r-rows"></div>
+    </div>
+  </section>
+
+  <!-- 3. Badge -->
+  <section class="scene" id="s-badge">
+    <div class="card" id="b-card">
+      <div class="readme-head"><span class="ico book"></span><b>nereid-codes</b><span class="path">&nbsp;/ README.md</span></div>
+      <div id="b-hello"><span class="avatar big" style="--bg:#cfe8e6"><span class="emoji">🧜‍♀️</span></span><span class="hello">Hi, I'm Nereid <span class="emoji">👋</span></span></div>
+      <i class="skel" style="top:137px;width:340px"></i>
+      <i class="skel" style="top:160px;width:289px"></i>
+      <i class="skel" style="top:183px;width:204px"></i>
+      <div id="b-confetti"></div>
+      <div class="shield" id="b-shield"><span class="label"><span class="ico gh"></span>contributor.top</span><span class="message" id="b-msg">#<span id="b-roll"><span></span><span></span></span>&nbsp;Atlantis</span></div>
+      <i class="skel" style="top:283px;width:311px"></i>
+      <i class="skel" style="top:306px;width:244px"></i>
+      <i class="skel" style="top:329px;width:270px"></i>
+    </div>
+    <div class="eyebrow" id="b-eyebrow">Profile badge</div>
+    <h1 id="b-head">Wear your <b>rank.</b></h1>
+    <p class="sub" id="b-sub">One line in your profile README. The badge updates itself.</p>
+    <pre class="code" id="b-code"></pre>
+  </section>
+
+  <!-- 4. Promises -->
+  <section class="scene" id="s-open">
+    <div class="eyebrow center" id="o-eyebrow">Independent · Open source</div>
+    <h1 class="center" id="o-head">Built in the <b>open.</b></h1>
+    <div class="promise" style="left:64px;top:196px"><span class="tile"><span class="ico fresh"></span></span><h3>Fresh every 48 hours</h3><p>Every country is rebuilt from scratch.</p></div>
+    <div class="promise" style="left:489px;top:196px"><span class="tile"><span class="ico eye"></span></span><h3>Transparent methodology</h3><p>See exactly who is counted, and how.</p></div>
+    <div class="promise" style="left:64px;top:322px"><span class="tile"><span class="ico shieldok"></span></span><h3>Simple opt-out</h3><p>Your profile, your call.</p></div>
+    <div class="promise" style="left:489px;top:322px"><span class="tile"><span class="ico codeicon"></span></span><h3>MIT licensed</h3><p>Add your country or city with a pull request.</p></div>
+  </section>
+
+  <!-- 5. Outro -->
+  <section class="scene" id="s-outro">
+    <div class="brand small" id="u-brand">
+      <span class="mark" id="u-mark"></span>
+      <span class="word" id="u-word">contributor<b>.top</b></span>
+    </div>
+    <p class="question" id="u-q">Where do you rank in your country?</p>
+    <div class="cta" id="u-cta"><span>Find your rank</span><span class="ico arrow"></span></div>
+    <p class="facts" id="u-facts">150 countries · fresh data every 48 hours · open source</p>
+    <div class="field" id="u-field"></div>
+  </section>
+
+</div>
+<script src="scene.js"></script>
+</body>
+</html>
