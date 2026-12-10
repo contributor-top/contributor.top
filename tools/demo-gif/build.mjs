@@ -44,8 +44,12 @@ try {
       files.push(file);
     }
     if (width === widths[0]) writeFileSync(path.join(out, 'probes.json'), JSON.stringify(await page.evaluate(() => window.demo.probes()), null, 1));
+    const background = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().slice(1));
     await context.close();
     const gif = path.join(out, `demo-${width}x${height}.gif`);
+    // gifski does not write a change it finds too small, which leaves a ghost of a scene that faded out: settle.py
+    // rewrites the frames so that every pixel reaches its resting value in a step large enough to be written.
+    execFileSync('python3', [path.join(root, 'tools', 'settle.py'), frames, background], { stdio: 'inherit' });
     // gifski merges identical frames into one with a longer delay and writes a local palette for every frame.
     execFileSync(gifski, ['--fps', String(FPS), '--quality', String(QUALITY), '--width', String(width), '--height', String(height), '--no-sort', '--quiet', '-o', gif, ...files]);
     if (!keep) rmSync(frames, { recursive: true, force: true });
