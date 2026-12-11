@@ -46,6 +46,7 @@ Rankingi kierują się wyłącznie tymi regułami i kolejnością opisaną wyże
 
 - Lokalizacja w twoim profilu nie pasuje do żadnej nazwy z presetu twojego kraju. Lokalizacja to dowolny tekst: dopisz swoje miasto lub kraj albo otwórz pull request do presetu.
 - Nie należysz do {{consider}} najczęściej obserwowanych użytkowników w twoim kraju.
+- W ostatnich 12 miesiącach nie masz żadnych kontrybucji, które liczy ranking: każdy ranking obejmuje tylko osoby z co najmniej jedną.
 - Prawie wszystkie twoje kontrybucje są prywatne (publiczne poniżej {{min_public}}%): wtedy nie ma cię tylko w **Wszystkie kontrybucje**.
 - Twoje commity wyglądają na zautomatyzowane (zob. reguły powyżej): takie konta nie trafiają do żadnego rankingu.
 - Twoje kontrybucje są prywatne i nie są pokazywane w profilu.

@@ -46,6 +46,7 @@ Sıralamalar yalnızca bu kurallara ve yukarıdaki sıralama düzenine uyar; kim
 
 - Profil konumunuz ülkenizin preset'indeki hiçbir ifadeyle eşleşmiyor. Konum serbest metindir: şehrinizi veya ülkenizi ekleyin ya da preset'e bir pull request açın.
 - Ülkenizde en çok takipçisi olan {{consider}} kullanıcı arasında değilsiniz.
+- Son 12 ayda bir sıralamanın saydığı hiçbir katkınız yok: her sıralamada yalnızca en az bir katkısı olanlar yer alır.
 - Katkılarınızın neredeyse tamamı özel (herkese açık olanlar %{{min_public}} altında): bu durumda yalnızca **Tüm katkılar** sıralamasında yer almazsınız.
 - Commit'leriniz otomatik görünüyor (yukarıdaki kurallara bakın): bu tür hesaplar hiçbir sıralamada yer almaz.
 - Katkılarınız özel ve profilinizde gösterilmiyor.

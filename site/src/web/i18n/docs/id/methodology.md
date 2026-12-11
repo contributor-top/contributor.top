@@ -46,6 +46,7 @@ Peringkat hanya mengikuti aturan ini dan urutan di atas; tidak ada yang dipindah
 
 - Lokasi profil Anda tidak cocok dengan string mana pun di preset negara Anda. Lokasi adalah teks bebas: tambahkan kota atau negara Anda, atau buka pull request ke preset tersebut.
 - Anda tidak termasuk {{consider}} pengguna dengan pengikut terbanyak di negara Anda.
+- Dalam 12 bulan terakhir Anda tidak memiliki kontribusi yang dihitung oleh suatu peringkat: setiap peringkat hanya memuat orang yang memiliki setidaknya satu.
 - Hampir semua kontribusi Anda privat (kurang dari {{min_public}}% publik): Anda hanya tidak masuk **Semua kontribusi**.
 - Commit Anda tampak otomatis (lihat aturan di atas): akun seperti itu tidak masuk peringkat mana pun.
 - Kontribusi Anda privat dan tidak ditampilkan di profil.

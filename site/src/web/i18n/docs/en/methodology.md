@@ -46,6 +46,7 @@ The rankings follow only these rules and the order above; no one is moved by han
 
 - Your profile location does not match any string in your country's preset. Location is free text: add your city or country, or open a pull request to the preset.
 - You are not among the {{consider}} most-followed users in your country.
+- You have no contributions in the last 12 months that a ranking counts: each ranking lists only people with at least one.
 - Almost all your contributions are private (under {{min_public}}% public): you are left out of **All contributions** only.
 - Your commits look automated (see the rules above): such accounts are in no ranking.
 - Your contributions are private and not shown on your profile.

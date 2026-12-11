@@ -46,6 +46,7 @@ Bảng xếp hạng chỉ tuân theo các quy tắc này và thứ tự ở trê
 
 - Vị trí trong hồ sơ của bạn không khớp với chuỗi nào trong preset của quốc gia bạn. Vị trí là văn bản tự do: hãy thêm thành phố hoặc quốc gia của bạn, hoặc mở pull request vào preset.
 - Bạn không nằm trong {{consider}} người dùng có nhiều người theo dõi nhất ở quốc gia của bạn.
+- Trong 12 tháng qua bạn không có đóng góp nào được bảng xếp hạng tính: mỗi bảng xếp hạng chỉ liệt kê những người có ít nhất một đóng góp.
 - Gần như toàn bộ đóng góp của bạn là riêng tư (công khai dưới {{min_public}}%): khi đó bạn chỉ không có trong **Tất cả đóng góp**.
 - Commit của bạn trông như tự động (xem các quy tắc ở trên): những tài khoản như vậy không có trong bảng xếp hạng nào.
 - Đóng góp của bạn là riêng tư và không hiển thị trên hồ sơ.

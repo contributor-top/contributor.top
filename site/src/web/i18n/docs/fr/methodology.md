@@ -46,6 +46,7 @@ Les classements suivent uniquement ces règles et l'ordre ci-dessus ; personne n
 
 - La localisation de votre profil ne correspond à aucune chaîne du preset de votre pays. La localisation est un texte libre : ajoutez votre ville ou votre pays, ou ouvrez une pull request sur le preset.
 - Vous ne faites pas partie des {{consider}} utilisateurs les plus suivis de votre pays.
+- Vous n'avez, sur les 12 derniers mois, aucune contribution qu'un classement compte : chaque classement ne liste que les personnes qui en ont au moins une.
 - Presque toutes vos contributions sont privées (moins de {{min_public}} % publiques) : vous êtes absent de **Toutes les contributions** seulement.
 - Vos commits semblent automatisés (voir les règles ci-dessus) : ces comptes ne figurent dans aucun classement.
 - Vos contributions sont privées et ne sont pas affichées sur votre profil.
