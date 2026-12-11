@@ -132,7 +132,8 @@ const PLACEHOLDER = t("badge.placeholder");
         const rankingFromUrl = params.get("ranking") === "three" ? "every" : params.get("ranking");
         choose(ranking, rankingFromUrl ?? "");
 
-        const render = () => {
+        /** Shows the badges and snippets of the current choices; `address`: also writes the choices into the address. */
+        const render = (address: boolean) => {
           const raw = login.value.trim();
           const name = LOGIN.test(raw) ? raw.toLowerCase() : placeholder;
           // A choice only ever holds one of its own options.
@@ -163,15 +164,19 @@ const PLACEHOLDER = t("badge.placeholder");
           html.textContent = items
             .map((i) => `<a href="${i.target}"><img alt="contributor.top" src="${i.image}"></a>`)
             .join("\n");
+          // The address follows the visitor's choices, so that it can be shared. A page that has just been opened keeps
+          // the one it came with: /badge/ would otherwise turn into /badge/?ranking=public&style=flat for everyone,
+          // an address no link and no canonical URL names (#233).
+          if (!address) return;
           const query = new URLSearchParams({ ranking: which, style: chosen });
           if (name !== placeholder) query.set("login", name);
           // Keeps the router's state (its place in history and the scroll position) and only changes the address.
           history.replaceState(history.state, "", `?${query}`);
         };
 
-        login.addEventListener("input", render);
-        ranking.addEventListener("change", render);
-        style.addEventListener("change", render);
+        login.addEventListener("input", () => render(true));
+        ranking.addEventListener("change", () => render(true));
+        style.addEventListener("change", () => render(true));
         for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
           button.addEventListener("click", async () => {
             const source = document.getElementById(button.dataset["copy"] ?? "");
@@ -183,7 +188,7 @@ const PLACEHOLDER = t("badge.placeholder");
             } catch {}
           });
         }
-        render();
+        render(false);
       }
     }
     document.addEventListener("astro:page-load", init);
