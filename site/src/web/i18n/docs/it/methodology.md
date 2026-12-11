@@ -46,6 +46,7 @@ Le classifiche seguono solo queste regole e l'ordine indicato sopra; nessuno vie
 
 - La località del tuo profilo non corrisponde a nessuna stringa del preset del tuo paese. La località è testo libero: aggiungi la tua città o il tuo paese, oppure apri una pull request sul preset.
 - Non sei tra i {{consider}} utenti più seguiti del tuo paese.
+- Negli ultimi 12 mesi non hai contributi che una classifica conteggia: ogni classifica elenca solo chi ne ha almeno uno.
 - Quasi tutti i tuoi contributi sono privati (meno del {{min_public}}% pubblici): resti fuori solo da **Tutti i contributi**.
 - I tuoi commit sembrano automatizzati (vedi le regole sopra): questi account non sono in nessuna classifica.
 - I tuoi contributi sono privati e non sono mostrati sul tuo profilo.

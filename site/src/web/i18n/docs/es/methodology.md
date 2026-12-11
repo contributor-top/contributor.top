@@ -46,6 +46,7 @@ Los rankings siguen solo estas reglas y el orden de arriba; nadie se mueve a man
 
 - La ubicación de tu perfil no coincide con ningún texto del preset de tu país. La ubicación es texto libre: añade tu ciudad o tu país, o abre un pull request al preset.
 - No estás entre los {{consider}} usuarios con más seguidores de tu país.
+- No tienes en los últimos 12 meses contribuciones que un ranking cuente: cada ranking incluye solo a quienes tienen al menos una.
 - Casi todas tus contribuciones son privadas (menos del {{min_public}} % públicas): solo quedas fuera de **Todas las contribuciones**.
 - Tus commits parecen automatizados (ver las reglas de arriba): esas cuentas no aparecen en ningún ranking.
 - Tus contribuciones son privadas y no se muestran en tu perfil.

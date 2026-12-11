@@ -66,11 +66,15 @@ const looksAutomated = (p: Person, meta: Pick<Meta, "automated" | "repos">) =>
 function toCountryData(slug: string, preset: Preset, people: readonly Person[], meta: Meta): CountryData {
   // Likely automated commits would take a place from a person in every ranking, so they are in none (as in the world).
   const eligible = people.filter((p) => !looksAutomated(p, meta));
+  // A ranking of the most active people lists no one with nothing to count in it: in a small country, where fewer
+  // people than top_n have any contributions, the rest of the places went to inactive accounts in order of their
+  // followers (#231). Someone with commits but no other public activity is still in every ranking they count in.
+  const active = (tab: Tab) => eligible.filter((p) => TABS[tab](p) > 0);
   const tabs = Object.fromEntries(
     (Object.keys(TABS) as Tab[]).map((tab) => [
       tab,
       rank(
-        tab === "all" ? eligible.filter((p) => enoughPublic(p, meta.minPublicShare)) : eligible,
+        tab === "all" ? active(tab).filter((p) => enoughPublic(p, meta.minPublicShare)) : active(tab),
         TABS[tab],
         meta.topN,
       ),

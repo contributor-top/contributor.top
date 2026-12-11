@@ -46,6 +46,7 @@ Die Rankings folgen nur diesen Regeln und der obigen Reihenfolge; niemand wird v
 
 - Der Standort in deinem Profil passt zu keiner Angabe im Preset deines Landes. Der Standort ist Freitext: Trage deine Stadt oder dein Land ein oder öffne einen Pull Request für das Preset.
 - Du gehörst nicht zu den {{consider}} Nutzern mit den meisten Followern in deinem Land.
+- Du hast in den letzten 12 Monaten keine Beiträge, die ein Ranking zählt: Jedes Ranking führt nur Personen mit mindestens einem.
 - Fast alle deine Beiträge sind privat (unter {{min_public}} % öffentlich): Dann fehlst du nur in **Alle Beiträge**.
 - Deine Commits wirken automatisiert (siehe die Regeln oben): Solche Konten stehen in keinem Ranking.
 - Deine Beiträge sind privat und werden in deinem Profil nicht angezeigt.

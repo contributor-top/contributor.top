@@ -108,8 +108,10 @@ function oracle(users: FakeUser[], slug: string, cfg: Config, optedOutIds: Set<n
   const pub = (u: FakeUser) => Math.max(0, (u.total ?? 0) - (u.restricted ?? 0));
   const priv = (u: FakeUser) => Math.max(0, u.restricted ?? 0);
   const enoughPublic = kept.filter((u) => priv(u) === 0 || pub(u) / (pub(u) + priv(u)) >= cfg.ranking.min_public_share);
+  // No ranking lists someone with nothing to count in it.
   const order = (score: (u: FakeUser) => number, pool = kept) =>
-    [...pool]
+    pool
+      .filter((u) => score(u) > 0)
       .sort((a, b) => score(b) - score(a) || b.followers - a.followers || byLogin(a, b) || a.id - b.id)
       .slice(0, cfg.ranking.top_n)
       .map((u, i) => ({ rank: i + 1, login: u.login, id: u.id, contributions: score(u) }));
@@ -320,10 +322,39 @@ describe("collecting a country", () => {
     expect(result.optedOut).toEqual([{ id: 102, hash: optoutHash(102, KEY) }]);
     expect(result.optedIn).toEqual([optoutHash(104, KEY)]);
     expect(result.stats).toMatchObject({ denied: 1, otherCountry: 1 });
-    expect(result.data.tabs.public.find((r) => r.id === 106)?.contributions).toBe(0);
+    // Nothing public to count (and never a negative count): not in the public ranking, still in the commits one.
+    expect(result.data.tabs.public.some((r) => r.id === 106)).toBe(false);
+    expect(result.data.tabs.commits.some((r) => r.id === 106)).toBe(true);
     const inAll = (id: number) => result.data.tabs.all.some((r) => r.id === id);
     expect([106, 107, 108].map(inAll)).toEqual([false, false, true]);
     expect(result.data.tabs.public.some((r) => r.id === 107)).toBe(true);
+  });
+
+  it("leaves people with nothing to count out of a ranking, and out of the data when no ranking has them", async () => {
+    const users: FakeUser[] = [
+      user(1, "Atlantis", 10, { total: 40, restricted: 0, commits: 30, prs: 5, issues: 3, reviews: 2 }),
+      // Only pull requests: in the public and all rankings, not in the commits one.
+      user(2, "Atlantis", 20, { total: 7, restricted: 0, commits: 0, prs: 7, issues: 0, reviews: 0 }),
+      // Only private contributions: nothing public, and "all" needs public work too.
+      user(3, "Atlantis", 900, { total: 5000, restricted: 5000, commits: 0, prs: 0, issues: 0, reviews: 0 }),
+      // The most followed, and inactive for a year.
+      user(4, "Atlantis", 1000, { total: 0, restricted: 0, commits: 0, prs: 0, issues: 0, reviews: 0 }),
+    ];
+    const { data } = await collectCountry(client(new FakeGitHub(users)), {
+      slug: "atlantis",
+      presets: PRESETS,
+      config: config({ consider: 50, topN: 100 }),
+      optout: { key: KEY, hashes: new Set() },
+      now: NOW,
+    });
+    const ids = (tab: "public" | "all" | "commits") => data.tabs[tab].map((r) => r.id);
+    expect(ids("public")).toEqual([1, 2]);
+    expect(ids("all")).toEqual([1, 2]);
+    expect(ids("commits")).toEqual([1]);
+    expect(data.tabs.public.map((r) => r.rank)).toEqual([1, 2]);
+    expect(Object.keys(data.breakdown).sort()).toEqual(["1", "2"]);
+    // Everyone examined still counts as considered: the page says how many people the ranking was picked from.
+    expect(data.considered).toBe(4);
   });
 
   it("publishes nothing it must not: no location, no status, breakdown only for ranked people", async () => {
