@@ -1,0 +1,49 @@
+# Temporary: does npm audit signatures pass on every runner with oxc-resolver 11.24.2 (#243). Removed before merge.
+name: diag
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  probe:
+    name: probe ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: site/.nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Probe
+        run: |
+          set +e
+          echo "colo=$(curl -sS https://registry.npmjs.org/cdn-cgi/trace | sed -n 's/^colo=//p')"
+          echo "region=$(curl -sS -m 5 -H Metadata:true 'http://169.254.169.254/metadata/instance/compute/location?api-version=2021-02-01&format=text')"
+          for p in 'linux-x64-gnu@11.24.2' 'linux-x64-musl@11.24.2' 'linux-x64-gnu@11.25.0'; do
+            curl -sS -D "$RUNNER_TEMP/h" -o "$RUNNER_TEMP/b" "https://registry.npmjs.org/-/npm/v1/attestations/@oxc-resolver%2fbinding-$p"
+            echo "att $p bytes=$(wc -c < "$RUNNER_TEMP/b") n=$(jq '.attestations | length' "$RUNNER_TEMP/b") age=$(sed -n 's/^age: //ip' "$RUNNER_TEMP/h" | tr -d '\r')"
+          done
+          npm ls oxc-resolver @oxc-resolver/binding-linux-x64-gnu @oxc-resolver/binding-linux-x64-musl
+          npm audit signatures > "$RUNNER_TEMP/fix.log" 2>&1; echo "fix exit=$?"
+          tail -6 "$RUNNER_TEMP/fix.log"
+          mkdir "$RUNNER_TEMP/base" && git fetch -q --depth=1 origin main
+          git show FETCH_HEAD:site/package.json > "$RUNNER_TEMP/base/package.json"
+          git show FETCH_HEAD:site/package-lock.json > "$RUNNER_TEMP/base/package-lock.json"
+          cd "$RUNNER_TEMP/base" && npm ci --ignore-scripts > /dev/null 2>&1
+          npm audit signatures --cache "$(mktemp -d)" > "$RUNNER_TEMP/base.log" 2>&1; echo "base exit=$?"
+          tail -6 "$RUNNER_TEMP/base.log"
+          exit 0
