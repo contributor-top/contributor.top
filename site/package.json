@@ -33,7 +33,7 @@
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run knip && npm run validate && npm run schemas:check && npm test && npm run build && npm run privacy-check"
   },
   "dependencies": {
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "yaml": "2.9.1",
     "zod": "4.6.7"
   },
