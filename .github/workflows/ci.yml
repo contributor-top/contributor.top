@@ -46,6 +46,28 @@ jobs:
       - run: for script in $SCRIPTS; do npm run "$script"; done
         env:
           SCRIPTS: ${{ matrix.scripts }}
+      # The fixtures above are one country in 11 pages. The deploy that follows a merge builds what the collector has
+      # gathered: every country and ranking in every language, several thousand pages. The build check builds that
+      # too, as deploy.yml does, so a dependency update or a template that breaks only on real data fails here and
+      # not in the deploy. Not after a push: the deploy is building the same thing then. A fork has no data branch.
+      - name: Look for the data branch
+        id: data
+        if: matrix.check == 'build' && github.event_name != 'push'
+        run: |
+          if git ls-remote --exit-code --heads origin data > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.data.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: .data
+          persist-credentials: false
+      - name: Build with the collector's data
+        if: steps.data.outputs.exists == 'true'
+        run: npm run build && npm run privacy-check
+        env:
+          DATA_DIR: ../.data
 
   actionlint:
     name: actionlint
