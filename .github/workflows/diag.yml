@@ -1,0 +1,57 @@
+# Temporary: what the registry answers a runner when npm audit signatures fails (#241). Removed before merge.
+name: diag
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  probe:
+    name: probe ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: site/.nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Probe
+        run: |
+          set +e
+          url='https://registry.npmjs.org/-/npm/v1/attestations/@oxc-resolver%2fbinding-linux-x64-gnu@11.25.0'
+          probe() {
+            curl -sS -D "$RUNNER_TEMP/h" -o "$RUNNER_TEMP/b" "$url"
+            grep -iE '^(HTTP|cf-ray|cf-cache-status|age|etag|content-length|last-modified)' "$RUNNER_TEMP/h"
+            sha256sum < "$RUNNER_TEMP/b"
+            jq -c '[.attestations[] | {p: .predicateType, k: .bundle.dsseEnvelope.signatures[0].keyid, m: (.bundle.verificationMaterial | keys)}]' "$RUNNER_TEMP/b" || head -c 300 "$RUNNER_TEMP/b"
+          }
+          echo "== attestations"; probe
+          echo "== keys"; curl -sS https://registry.npmjs.org/-/npm/v1/keys | jq -c '[.keys[] | {keyid, expires}]'
+          echo "== packument"; curl -sS https://registry.npmjs.org/@oxc-resolver/binding-linux-x64-gnu | jq -c '.versions["11.25.0"].dist | {signatures: [.signatures[].keyid], attestations}'
+          echo "== npm audit signatures"
+          npm audit signatures --loglevel http > "$RUNNER_TEMP/audit.log" 2>&1
+          code=$?
+          echo "exit=$code"
+          grep -vE 'npm http (fetch|cache) ' "$RUNNER_TEMP/audit.log" | tail -20
+          grep -E 'oxc-resolver%2fbinding-linux-x64-gnu|/keys|tuf' "$RUNNER_TEMP/audit.log"
+          if [ "$code" != 0 ]; then
+            echo "== after failure"; probe
+            echo "== tuf cache"; find ~/.npm/_tuf -type f | head -20
+            find ~/.npm/_tuf -name 'registry.npmjs.org*keys.json' -exec jq -c '[.keys[] | {keyId, keyUsage, end: .publicKey.validFor.end}]' {} \;
+            echo "== cached attestation"; grep -rl 'attestations/@oxc-resolver%2fbinding-linux-x64-gnu@11.25.0' ~/.npm/_cacache/index-v5 | head -3 | xargs -r tail -c 1200
+            echo "== debug log"; tail -40 ~/.npm/_logs/*-debug-0.log | cut -c1-400
+          fi
+          exit 0
