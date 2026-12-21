@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { LANGS, prefixOf } from "../i18n/index.ts";
-import { collected, SITE, tabHref, updates } from "../lib/site.ts";
+import { collected, SITE, TABS, tabHref, updates } from "../lib/site.ts";
 
 /**
  * All indexable pages, in every language; country pages carry their own update time as lastmod. The pages name
@@ -15,9 +15,11 @@ export const GET: APIRoute = () => {
     { loc: "/methodology/" },
     { loc: "/privacy/" },
   ];
-  // "Collecting" pages are thin; they join the sitemap once they have data. Only the main ranking of a country is
-  // listed: the other tabs rank the same people differently and are noindex (#180, #207).
-  for (const { slug, data } of collected) pages.push({ loc: tabHref(slug, "public"), lastmod: data.updatedAt });
+  // "Collecting" pages are thin; they join the sitemap once they have data, with all three tabs: each is indexable
+  // (#247). 6,825 addresses for 150 countries in 15 languages, of the 50,000 one sitemap file may hold.
+  for (const { slug, data } of collected) {
+    for (const tab of TABS) pages.push({ loc: tabHref(slug, tab), lastmod: data.updatedAt });
+  }
   const body = LANGS.flatMap((lang) =>
     pages.map(
       ({ loc, lastmod }) =>

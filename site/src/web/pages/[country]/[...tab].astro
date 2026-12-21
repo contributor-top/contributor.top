@@ -48,12 +48,14 @@ const description = data
   : t("country.collectingDescription", { country });
 const url = new URL(href(tabHref(entry.slug, tab)), Astro.site).href;
 const more = rowsBase(`${entry.slug}/${tab}`);
-// Only a country's main ranking is offered to search engines. The other tabs rank the same people by another
-// number: 4,500 near-copies that Google crawled instead of the main pages (#207). They are noindex, and with that
-// carry no canonical or hreflang links (Base) and no structured data.
-const indexable = data !== null && tab === "public";
-// Dataset helps Google Dataset Search; ItemList and breadcrumbs describe the page itself.
-const jsonLd = indexable
+// Every tab of a collected country is offered to search engines, each under its own address: its canonical and
+// hreflang links (Base) name the same tab, never the main one (#247).
+const indexable = data !== null;
+// Structured data stays with the main ranking: the tabs rank the same people by another number, one dataset rather
+// than three, and 4,500 pages stay smaller. Dataset helps Google Dataset Search; ItemList and breadcrumbs describe
+// the page itself.
+const described = data !== null && tab === "public";
+const jsonLd = described
   ? {
       "@context": "https://schema.org",
       "@graph": [

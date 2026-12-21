@@ -334,44 +334,49 @@ describe("site built from hostile data", () => {
     expect(list.itemListElement[0].position).toBe(1);
   });
 
-  it("offers search engines a country's main ranking only: the other tabs are noindex, in every language", () => {
+  it("offers search engines every tab of a country under its own address, in every language", () => {
     const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
     const site = "https://contributor.top";
-    for (const [path, lang] of [
-      ["big_land", ""],
-      ["ru/big_land", "/ru"],
-    ] as const) {
-      const main = page(path);
-      expect(main, path).not.toContain('name="robots"');
-      expect(main).toContain(`<link rel="canonical" href="${site}${lang}/big_land/">`);
-      // Every other language's main page, and nothing else: no hreflang link leads to a noindex page.
-      const alternates = [...main.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)">/g)].map((m) => m[1]);
-      expect(alternates.length).toBeGreaterThan(15);
-      for (const href of alternates)
-        expect(href).toMatch(/^https:[/][/]contributor[.]top([/][a-z]{2})?[/]big_land[/]$/);
-      expect(main).toContain('"@type":"BreadcrumbList"');
-      // The tabs stay one click away for visitors and crawlers.
-      expect(main).toContain(`href="${lang}/big_land/all/"`);
-      expect(main).toContain(`href="${lang}/big_land/commits/"`);
+    const escaped = (text: string) => text.replace(/[/.]/g, "[$&]");
+    for (const lang of ["", "/ru"]) {
+      for (const tab of ["", "all/", "commits/"]) {
+        const path = `/big_land/${tab}`;
+        const html = page(`${lang}${path}`);
+        expect(html, path).not.toContain('name="robots"');
+        // Its own canonical URL: a tab that named the main ranking would ask to be left out again.
+        expect(html, path).toContain(`<link rel="canonical" href="${site}${lang}${path}">`);
+        // The same tab in every language, and nothing else.
+        const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+        expect(alternates.length, path).toBeGreaterThan(15);
+        for (const [, , href] of alternates)
+          expect(href, path).toMatch(new RegExp(`^${escaped(site)}([/][a-z]{2})?${escaped(path)}$`));
+        expect(html, path).toContain(`<link rel="alternate" hreflang="x-default" href="${site}${path}">`);
+        expect(html, path).toContain(`<link rel="alternate" hreflang="ru" href="${site}/ru${path}">`);
+        // The tabs are one click from each other for visitors and crawlers, with no nofollow on the way.
+        for (const other of ["", "all/", "commits/"]) expect(html, path).toContain(`href="${lang}/big_land/${other}"`);
+        expect(html, path).not.toContain("nofollow");
+        expect(html, path).toContain('id="big-1"');
+      }
     }
-    for (const path of ["big_land/all", "big_land/commits", "ru/big_land/all", "ru/big_land/commits"]) {
-      const tab = page(path);
-      expect(tab, path).toContain('<meta name="robots" content="noindex, follow">');
-      expect(tab, path).not.toContain('rel="canonical"');
-      expect(tab, path).not.toContain('rel="alternate"');
-      expect(tab, path).not.toContain("application/ld+json");
-      // Still a full page: its ranking and the way back.
-      expect(tab, path).toContain('id="big-1"');
-      expect(tab, path).toMatch(/href="([/]ru)?[/]big_land[/]"/);
-    }
-    // robots.txt does not block them, or the noindex would never be read.
+  });
+
+  it("keeps structured data and the sitemap in step with what is offered to search engines", () => {
+    const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
+    const site = "https://contributor.top";
+    const tabs = ["", "/ru"].flatMap((lang) => ["", "all/", "commits/"].map((tab) => `${lang}/big_land/${tab}`));
+    // Structured data describes the country once, on its main ranking.
+    expect(page("big_land")).toContain('"@type":"BreadcrumbList"');
+    expect(tabs.filter((path) => page(path).includes("application/ld+json"))).toEqual(["/big_land/", "/ru/big_land/"]);
+    // Pages with nothing to show stay out: a country still collecting data has no other tabs either.
+    expect(page("no_data")).toContain('<meta name="robots" content="noindex, follow">');
+    expect(existsSync(join(out, "no_data", "all"))).toBe(false);
     expect(readFileSync(join(out, "robots.txt"), "utf8")).not.toMatch(/Disallow:.*(all|commits)/);
     const sitemap = [...readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<[/]loc>/g)].map(
       (m) => m[1],
     );
-    expect(sitemap).toContain(`${site}/big_land/`);
-    expect(sitemap).toContain(`${site}/ru/big_land/`);
-    expect(sitemap.filter((loc) => /[/](all|commits)[/]$/.test(loc ?? ""))).toEqual([]);
+    expect(tabs.filter((path) => !sitemap.includes(`${site}${path}`))).toEqual([]);
+    expect(sitemap.filter((loc) => loc?.includes("/no_data/"))).toEqual([]);
+    expect(new Set(sitemap).size).toBe(sitemap.length);
   });
 
   it("keeps a country's description within what a search result shows, in every language", () => {
@@ -445,11 +450,10 @@ describe("site built from hostile data", () => {
     expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain("<loc>https://contributor.top/ru/world/</loc>");
   });
 
-  it("lists only the main ranking of a country in the sitemap", () => {
+  it("lists every tab of a country in the sitemap, each with the country's update time", () => {
     const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
-    expect(sitemap).toContain("<loc>https://contributor.top/ru/big_land/</loc>");
-    expect(sitemap).not.toContain("/big_land/all/");
-    expect(sitemap).not.toContain("/big_land/commits/");
+    for (const tab of ["", "all/", "commits/"])
+      expect(sitemap).toMatch(new RegExp(`<loc>https://contributor[.]top/ru/big_land/${tab}</loc><lastmod>20`));
   });
 
   it("links each page to itself in every language, and puts each in its own canonical URL", () => {
