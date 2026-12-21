@@ -31,28 +31,10 @@ jobs:
       - name: Probe
         run: |
           set +e
-          url='https://registry.npmjs.org/-/npm/v1/attestations/@oxc-resolver%2fbinding-linux-x64-gnu@11.25.0'
-          probe() {
-            curl -sS -D "$RUNNER_TEMP/h" -o "$RUNNER_TEMP/b" "$url"
-            grep -iE '^(HTTP|cf-ray|cf-cache-status|age|etag|content-length|last-modified)' "$RUNNER_TEMP/h"
-            sha256sum < "$RUNNER_TEMP/b"
-            jq -c '[.attestations[] | {p: .predicateType, k: .bundle.dsseEnvelope.signatures[0].keyid, m: (.bundle.verificationMaterial | keys)}]' "$RUNNER_TEMP/b" || head -c 300 "$RUNNER_TEMP/b"
-          }
-          echo "== attestations"; probe
-          echo "== keys"; curl -sS https://registry.npmjs.org/-/npm/v1/keys | jq -c '[.keys[] | {keyid, expires}]'
-          echo "== packument"; curl -sS https://registry.npmjs.org/@oxc-resolver/binding-linux-x64-gnu | jq -c '.versions["11.25.0"].dist | {signatures: [.signatures[].keyid], attestations}'
-          echo "== npm audit signatures"
-          npm audit signatures --loglevel http > "$RUNNER_TEMP/audit.log" 2>&1
-          code=$?
-          echo "exit=$code"
-          grep -vE 'npm http (fetch|cache) ' "$RUNNER_TEMP/audit.log" | tail -20
-          grep -E 'oxc-resolver%2fbinding-linux-x64-gnu|/keys|tuf' "$RUNNER_TEMP/audit.log"
-          curl -sS https://registry.npmjs.org/cdn-cgi/trace | grep -E "^(colo|loc|ip)=" | sed -E "s/^ip=.*/ip=x/"
-          if [ "$code" != 0 ]; then
-            echo "== after failure"; probe
-            echo "== tuf cache"; find ~/.npm/_tuf -type f | head -20
-            find ~/.npm/_tuf -name 'registry.npmjs.org*keys.json' -exec jq -c '[.keys[] | {keyId, keyUsage, end: .publicKey.validFor.end}]' {} \;
-            echo "== cached attestation"; grep -rl 'attestations/@oxc-resolver%2fbinding-linux-x64-gnu@11.25.0' ~/.npm/_cacache/index-v5 | head -3 | xargs -r tail -c 1200
-            echo "== debug log"; tail -40 ~/.npm/_logs/*-debug-0.log | cut -c1-400
-          fi
+          curl -sS https://registry.npmjs.org/cdn-cgi/trace | grep -E "^colo="
+          npm audit signatures > "$RUNNER_TEMP/a.log" 2>&1; echo "current exit=$?"
+          npm install --no-save --ignore-scripts oxc-resolver@11.24.2 > /dev/null 2>&1
+          npm ls oxc-resolver @oxc-resolver/binding-linux-x64-gnu
+          npm audit signatures --cache "$(mktemp -d)" > "$RUNNER_TEMP/b.log" 2>&1; echo "older exit=$?"
+          tail -8 "$RUNNER_TEMP/b.log"
           exit 0
