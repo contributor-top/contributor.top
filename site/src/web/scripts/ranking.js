@@ -69,24 +69,36 @@
 
   /**
    * Inserts the steps of rows that start below `upTo`, in order, each once. A step fetched by ranking-early.js is
-   * taken from there; a step that cannot be loaded is skipped (the rows above it stay usable).
+   * taken from there. A step that cannot be loaded, and those after it, stay out (the ranks never skip ahead) until
+   * the next call asks for them again.
    */
   const loadUpTo = (table, upTo) => {
     const more = table.dataset.more;
     if (!more) return Promise.resolve();
     const early = window.rankingRows?.more === more ? window.rankingRows.steps : new Map();
     table.inserted ??= new Set();
+    table.asked ??= new Set();
     table.queue ??= Promise.resolve();
-    for (const start of numbers(table.dataset.starts)) {
-      if (start >= upTo || table.inserted.has(start)) continue;
-      table.inserted.add(start);
+    const starts = numbers(table.dataset.starts);
+    for (const start of starts) {
+      if (start >= upTo || table.asked.has(start)) continue;
+      table.asked.add(start);
       const html =
         early.get(start) ??
         fetch(`${more}${start + 1}/`)
           .then((res) => (res.ok ? res.text() : ""))
           .catch(() => "");
-      // Same-site static files built from the same rows as this page: rows only, no scripts.
-      table.queue = table.queue.then(() => html).then((rows) => insertRows(table, rows));
+      // Used once: if it did not load, the next call fetches the step itself.
+      early.delete(start);
+      table.queue = table.queue
+        .then(() => html)
+        .then((rows) => {
+          if (rows && starts.every((s) => s >= start || table.inserted.has(s))) {
+            // Same-site static files built from the same rows as this page: rows only, no scripts.
+            insertRows(table, rows);
+            table.inserted.add(start);
+          } else table.asked.delete(start);
+        });
     }
     return table.queue;
   };
@@ -129,16 +141,21 @@
   /** Shows the table again (a #login link keeps it hidden until its row is in place: html.to-row). */
   const reveal = () => document.documentElement.classList.remove("to-row");
 
-  /** Shows the chosen size and brings the linked row, loading the step it is in, to the middle of the screen. */
-  const settle = (table) =>
+  /**
+   * Shows the chosen size and brings the linked row, loading the step it is in, to the middle of the screen.
+   * `searched`: every step has been asked for already, so a row still missing is not looked for again.
+   */
+  const settle = (table, searched = false) =>
     show(table, sizeFor(table, markTarget(table))).then(() => {
       const target = markTarget(table);
       // In a step that came in just now, below the size shown: once more, with a size that includes it.
-      if (target?.hidden) return settle(table);
+      if (target?.hidden) return settle(table, searched);
       if (!target) {
         // Not in the rows of the chosen size: it can only be in a step not loaded yet.
         const loaded = numbers(table.dataset.starts).every((start) => table.inserted?.has(start));
-        if (linkedLogin() && !loaded) return loadUpTo(table, Number.POSITIVE_INFINITY).then(() => settle(table));
+        if (linkedLogin() && !loaded && !searched) {
+          return loadUpTo(table, Number.POSITIVE_INFINITY).then(() => settle(table, true));
+        }
         return;
       }
       target.scrollIntoView({ block: "start" });
