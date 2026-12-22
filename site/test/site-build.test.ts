@@ -507,6 +507,15 @@ describe("site built from hostile data", () => {
     // The lookup page replaces its text when it finds nobody: a status, so the change is read out.
     const find = readFileSync(join(out, "find", "index.html"), "utf8");
     expect(tag(find, '<p id="status"')).toContain('role="status"');
+    // A label on a plain <span> names nothing either: each number of a row is an image with its message as the name.
+    for (const path of [
+      ["cote_divoire", "all"],
+      ["rows", "big_land", "public", "101"],
+    ]) {
+      const tips = readFileSync(join(out, ...path, "index.html"), "utf8").match(/<span[^>]* aria-label=[^>]*>/g) ?? [];
+      expect(tips.length, path.join("/")).toBeGreaterThan(0);
+      expect(tips.filter((t) => !t.includes('role="img"'))).toEqual([]);
+    }
     // A label on a plain <div> names nothing: the example badges are a group.
     const badge = readFileSync(join(out, "badge", "index.html"), "utf8");
     expect(tag(badge, '<div class="examples"')).toMatch(/role="group"[^>]* aria-label="Examples"/);
