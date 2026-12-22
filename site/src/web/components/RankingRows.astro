@@ -1,7 +1,8 @@
 ---
 // Rows of a ranking: on the page (the first ones, in the page's language) and in the /rows/… fragments (the rest,
 // loaded when asked for, built once in English for every language). Every number and tooltip carries data-n (the
-// number) and data-k (its message), so ranking.js can put an inserted fragment into the page's language.
+// number) and data-k (its message), so ranking.js can put an inserted fragment into the page's language. A tooltip
+// (data-k also marks it in global.css) is role="img": on a plain <span> ARIA does not allow the aria-label.
 import type { CountryData, Row } from "../../collector/country-data.ts";
 import { compactNumber, isMostlyPrivate, privateShare } from "../../collector/flags.ts";
 import type { Tab } from "../../collector/rank.ts";
@@ -60,7 +61,7 @@ const medal = (rank: number) => (rank === 1 ? "gold" : rank === 2 ? "silver" : r
               {b && (
                 <div class="stats">
                   {stats(b).map(([label, value, key]) => (
-                    <span tabindex="0" data-tip data-k={key} data-n={value} aria-label={t(key, { n: value })}>
+                    <span tabindex="0" role="img" data-k={key} data-n={value} aria-label={t(key, { n: value })}>
                       {label === "private" ? <LockIcon /> : label} {compactNumber(value)}
                     </span>
                   ))}
@@ -74,7 +75,6 @@ const medal = (rank: number) => (rank === 1 ? "gold" : rank === 2 ? "silver" : r
             <span
               class="flag tip-end"
               tabindex="0"
-              data-tip
               data-k="row.privateShare"
               data-n={share}
               data-v={JSON.stringify({ limit: privateLimit })}
