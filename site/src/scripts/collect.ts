@@ -256,10 +256,11 @@ if (privacyChanged) await publishAll("start of run");
     let result = `checked ${people.length} people shown in ${overdue.length} overdue countries`;
     try {
       const { optout_phrase: optout, optin_phrase: optin } = config.privacy;
-      const ids = await optedOutByStatus(client, people, { optout, optin });
-      if (ids.length > 0) {
+      const { optedOut, unread } = await optedOutByStatus(client, people, { optout, optin });
+      if (unread > 0) result += `, ${unread} of them could not be read`;
+      if (optedOut.length > 0) {
         applyOptouts(
-          ids.map((id) => ({ id, hash: optoutHash(id, optoutKey) })),
+          optedOut.map((id) => ({ id, hash: optoutHash(id, optoutKey) })),
           [],
         );
         await publishAll("status check");

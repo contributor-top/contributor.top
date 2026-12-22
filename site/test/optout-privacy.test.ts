@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { CountryData } from "../src/collector/country-data.ts";
 import { olderThan } from "../src/collector/freshness.ts";
-import { type FetchLike, GitHubGraphQL } from "../src/collector/github.ts";
+import { AuthError, type FetchLike, GitHubGraphQL } from "../src/collector/github.ts";
 import { optoutHash } from "../src/collector/optout.ts";
 import { decryptHashes, encryptHashes } from "../src/collector/optout-list.ts";
 import { MAX_CHECKED, optedOutByStatus, publishedPeople } from "../src/collector/sweep.ts";
@@ -108,14 +108,56 @@ describe("people checked by status", () => {
       "user-55": { id: 55, status: "contributor.top opt-out" },
       "user-56": { id: 56, status: "contributor.top opt-in" },
     });
-    expect(await optedOutByStatus(client, people, phrases)).toEqual([2, 55]);
+    expect(await optedOutByStatus(client, people, phrases)).toEqual({ optedOut: [2, 55], unread: 0 });
     expect(requests.map((r) => Object.keys(r.variables).length)).toEqual([50, 10]);
     for (const r of requests) expect(r.query).not.toContain("user-");
   });
 
   it("checks nobody when nobody is shown", async () => {
     const { requests, client } = github({});
-    expect(await optedOutByStatus(client, [], phrases)).toEqual([]);
+    expect(await optedOutByStatus(client, [], phrases)).toEqual({ optedOut: [], unread: 0 });
     expect(requests).toHaveLength(0);
+  });
+
+  /** An API where everyone opts out, except that request n (counted from 0) gets the reply `broken` gives it. */
+  function failing(broken: (n: number, data: Record<string, unknown>) => ReturnType<typeof response> | null) {
+    let n = 0;
+    const fetch: FetchLike = async (_url, init) => {
+      const { variables } = JSON.parse(init.body ?? "{}") as { variables: Record<string, string> };
+      const data = Object.fromEntries(
+        Object.entries(variables).map(([name, login]) => [
+          `u${name.slice(1)}`,
+          { databaseId: Number(login.slice(5)), status: { message: phrases.optout } },
+        ]),
+      );
+      return broken(n++, data) ?? response(json({ data }));
+    };
+    const client = new GitHubGraphQL({ token: async () => "t", fetch, clock: fakeClock(), maxAttempts: 1 });
+    return { client, requests: () => n };
+  }
+  const everyone = Array.from({ length: 400 }, (_, i) => ({ id: i + 1, login: `user-${i + 1}` }));
+
+  it("keeps the opt-outs it found when another batch cannot be read, and counts the people it missed", async () => {
+    const { client } = failing((n) => (n === 1 ? response(json({}, 502)) : null));
+    const { optedOut, unread } = await optedOutByStatus(client, everyone.slice(0, 150), phrases);
+    expect(optedOut).toEqual([...everyone.slice(0, 50), ...everyone.slice(100, 150)].map((p) => p.id));
+    expect(unread).toBe(50);
+  });
+
+  it("counts people hidden by an error other than an unknown login as not read", async () => {
+    const heavy = { type: "RESOURCE_LIMITS_EXCEEDED", message: "Resource limits for this query exceeded." };
+    const { client } = failing((_n, data) => response(json({ data: { ...data, u1: null }, errors: [heavy] })));
+    expect(await optedOutByStatus(client, everyone.slice(0, 3), phrases)).toEqual({ optedOut: [1, 3], unread: 1 });
+  });
+
+  it("stops after three failed requests in a row or one refused, and stops the run when the token is rejected", async () => {
+    const down = failing((n) => (n > 0 ? response(json({}, 502)) : null));
+    const { optedOut, unread } = await optedOutByStatus(down.client, everyone, phrases);
+    expect([optedOut.length, unread, down.requests()]).toEqual([50, 350, 4]);
+    const refused = failing((n) => (n > 0 ? response(json({}, 403)) : null));
+    expect((await optedOutByStatus(refused.client, everyone, phrases)).unread).toBe(350);
+    expect(refused.requests()).toBe(2);
+    const revoked = failing(() => response(json({}, 401)));
+    await expect(optedOutByStatus(revoked.client, everyone, phrases)).rejects.toThrow(AuthError);
   });
 });
