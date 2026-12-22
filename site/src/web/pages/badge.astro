@@ -178,13 +178,16 @@ const PLACEHOLDER = t("badge.placeholder");
         ranking.addEventListener("change", () => render(true));
         style.addEventListener("change", () => render(true));
         for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+          // Read once, before any press: a second press while it says "Copied" would take that for its own label.
+          const label = button.textContent;
+          let restore: ReturnType<typeof setTimeout> | undefined;
           button.addEventListener("click", async () => {
             const source = document.getElementById(button.dataset["copy"] ?? "");
             try {
               await navigator.clipboard.writeText(source?.textContent ?? "");
-              const label = button.textContent;
               button.textContent = button.dataset["done"] ?? label;
-              setTimeout(() => (button.textContent = label), 1500);
+              clearTimeout(restore);
+              restore = setTimeout(() => (button.textContent = label), 1500);
             } catch {}
           });
         }
