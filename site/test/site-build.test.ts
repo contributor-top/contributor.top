@@ -481,6 +481,20 @@ describe("site built from hostile data", () => {
     expect(slashless("https://contributor.top/ru/world")).toEqual(["/ru/world"]);
   });
 
+  it("colors the browser's bar like the page in either theme, whatever the system prefers", () => {
+    const css = readFileSync(files(out).find((f) => f.endsWith(".css")) as string, "utf8");
+    // --bg of the light theme, then of the dark one, as the minifier writes them ("#fff").
+    const long = (hex = "") => (hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex);
+    const [light, dark] = [...css.matchAll(/--bg:\s*(#[0-9a-f]{3,6})/gi)].map((m) => long(m[1]));
+    expect([light, dark]).toEqual(["#ffffff", "#0d1117"]);
+    for (const page of documents()) {
+      const metas = readFileSync(page, "utf8").match(/<meta name="theme-color"[^>]*>/g);
+      expect(metas, page).toEqual([
+        `<meta name="theme-color" content="${light}" data-light="${light}" data-dark="${dark}">`,
+      ]);
+    }
+  });
+
   it("names its controls by what they show and announces the result of a lookup", () => {
     const tag = (html: string, start: string) =>
       html.slice(html.indexOf(start), html.indexOf(">", html.indexOf(start)));

@@ -47,6 +47,8 @@ const { t } = i18n(Astro.currentLocale);
     button.addEventListener("click", () => {
       const next = root.dataset["theme"] === "dark" ? "light" : "dark";
       root.dataset["theme"] = next;
+      const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      bar?.setAttribute("content", bar.dataset[next] ?? "");
       try {
         localStorage.setItem("theme", next);
       } catch {}
