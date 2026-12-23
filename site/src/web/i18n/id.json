@@ -102,6 +102,7 @@
   "find.title": "Cari pengembang",
   "find.looking": "Mencari…",
   "find.notFound": "Pengembang ini belum ada di peringkat ini.",
+  "find.failed": "Pencarian gagal. Muat ulang halaman untuk mencoba lagi.",
   "find.see": "Lihat siapa yang dipertimbangkan.",
 
   "notFound.title": "Tidak ditemukan",

@@ -102,6 +102,7 @@
   "find.title": "查找开发者",
   "find.looking": "正在查找…",
   "find.notFound": "该开发者尚未进入此排名。",
+  "find.failed": "查找失败。请刷新页面重试。",
   "find.see": "查看哪些人会被收录。",
 
   "notFound.title": "未找到",

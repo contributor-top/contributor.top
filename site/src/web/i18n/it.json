@@ -126,6 +126,7 @@
   "find.title": "Trova uno sviluppatore",
   "find.looking": "Ricerca in corso…",
   "find.notFound": "Questo sviluppatore non è ancora in questa classifica.",
+  "find.failed": "La ricerca non è riuscita. Ricarica la pagina per riprovare.",
   "find.see": "Vedi chi viene considerato.",
 
   "notFound.title": "Non trovato",
