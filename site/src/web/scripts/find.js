@@ -31,19 +31,27 @@
     world: { suffix: ".world", path: "" },
   };
   // The page body is not parsed yet when this runs: the message waits for it.
-  const notFound = () => {
+  const say = (write) => {
     const show = () => {
       const status = document.getElementById("status");
-      if (!status) return;
+      if (status) write(status);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, { once: true });
+    else show();
+  };
+  const notFound = () =>
+    say((status) => {
       status.textContent = `${text.notFound || ""} `;
       const link = document.createElement("a");
       link.href = `${base}/methodology/`;
       link.textContent = text.see || "";
       status.append(link);
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, { once: true });
-    else show();
-  };
+    });
+  // No answer (a dropped connection, a server error) says nothing about the ranking: only a missing file does.
+  const failed = () =>
+    say((status) => {
+      status.textContent = text.failed || "";
+    });
   const params = new URLSearchParams(location.search);
   const login = params.get("login") || "";
   const asked = params.get("tab") || "public";
@@ -52,7 +60,11 @@
   if (!LOGIN.test(login)) return notFound();
   const name = login.toLowerCase();
   fetch(`/u/${encodeURIComponent(name)}${tab.suffix}.json`)
-    .then((res) => (res.ok ? res.json() : null))
+    .then((res) => {
+      if (res.ok) return res.json();
+      if (res.status === 404) return null;
+      throw new Error(`HTTP ${res.status}`);
+    })
     .then((badge) => {
       // "#17 Atlantis (public contributions)"; "Atlantis: unranked (…)" is a file too, but not a rank.
       const ranked = String(badge?.message ?? "").match(/^#\d+\s+(.+?)\s+\([^()]*\)$/);
@@ -79,5 +91,5 @@
       if (slug && SLUG.test(slug)) open(`${slug}/${tabName}`, `/${slug}/${tab.path}`);
       else notFound();
     })
-    .catch(notFound);
+    .catch(failed);
 })();

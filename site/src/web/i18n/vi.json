@@ -102,6 +102,7 @@
   "find.title": "Tìm lập trình viên",
   "find.looking": "Đang tìm…",
   "find.notFound": "Lập trình viên này chưa có trong bảng xếp hạng này.",
+  "find.failed": "Không tìm được. Hãy tải lại trang để thử lại.",
   "find.see": "Xem ai được xét.",
 
   "notFound.title": "Không tìm thấy",

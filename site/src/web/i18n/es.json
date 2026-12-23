@@ -126,6 +126,7 @@
   "find.title": "Buscar un desarrollador",
   "find.looking": "Buscando…",
   "find.notFound": "Este desarrollador aún no está en este ranking.",
+  "find.failed": "La búsqueda ha fallado. Recarga la página para volver a intentarlo.",
   "find.see": "Consulta a quién se tiene en cuenta.",
 
   "notFound.title": "No encontrado",

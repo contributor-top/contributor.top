@@ -133,6 +133,7 @@
   "find.title": "Znajdź programistę",
   "find.looking": "Szukamy…",
   "find.notFound": "Tego programisty nie ma jeszcze w tym rankingu.",
+  "find.failed": "Wyszukiwanie się nie powiodło. Odśwież stronę, aby spróbować ponownie.",
   "find.see": "Zobacz, kogo uwzględniamy.",
 
   "notFound.title": "Nie znaleziono",

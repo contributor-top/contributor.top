@@ -104,6 +104,7 @@
   "find.title": "Find a developer",
   "find.looking": "Looking up…",
   "find.notFound": "This developer is not in this ranking yet.",
+  "find.failed": "The lookup did not work. Reload the page to try again.",
   "find.see": "See who is considered.",
 
   "notFound.title": "Not found",
