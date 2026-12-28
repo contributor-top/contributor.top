@@ -495,6 +495,12 @@ describe("site built from hostile data", () => {
     }
   });
 
+  it("has no form on the badge page: Enter in the login field would submit it and lose the choices", () => {
+    const badge = readFileSync(join(out, "badge", "index.html"), "utf8");
+    expect(badge).toMatch(/<input[^>]* id="login"/);
+    expect(badge).not.toContain("<form");
+  });
+
   it("names its controls by what they show and announces the result of a lookup", () => {
     const tag = (html: string, start: string) =>
       html.slice(html.indexOf(start), html.indexOf(">", html.indexOf(start)));
