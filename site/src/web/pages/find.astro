@@ -22,7 +22,8 @@ const data = {
 <Base title={t("find.title")} noindex>
   <Fragment slot="head">
     <meta name="find-data" content={JSON.stringify(data)} />
-    <script is:inline set:html={inlineScript("find", findSource)} />
+    {/* Again after a page switch: the language menu leads here from /find/ in another language. */}
+    <script is:inline data-astro-rerun set:html={inlineScript("find", findSource)} />
   </Fragment>
   <h1>{t("find.title")}</h1>
   {/* A status: when the lookup ends without a ranking to open, a screen reader says the new text. */}
