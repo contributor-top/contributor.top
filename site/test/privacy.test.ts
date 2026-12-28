@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { decide, optoutHash, statusMatches } from "../src/collector/optout.ts";
 import type { Preset } from "../src/collector/preset.ts";

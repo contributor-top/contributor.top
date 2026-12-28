@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { buildBadges } from "../src/collector/badges.ts";
 import { type CountryData, countryDataSchema } from "../src/collector/country-data.ts";
