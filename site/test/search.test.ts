@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { buildQuery, fitsSearchLimits, freeTextLength, withFollowers } from "../src/collector/query.ts";
 import { type CountFn, findThreshold, SEARCH_CAP, splitRanges } from "../src/collector/threshold.ts";

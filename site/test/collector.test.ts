@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { type Config, loadConfig } from "../src/collector/config.ts";
 import { collectCountry } from "../src/collector/country.ts";
