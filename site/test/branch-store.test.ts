@@ -7,6 +7,11 @@ import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { BranchStore } from "../src/scripts/branch-store.ts";
 
+// A git hook run from a worktree (our pre-push runs these tests) exports GIT_DIR, which wins over `-C`:
+// the commands below would change the developer's own repository instead of the temporary ones.
+const repositoryVariables = execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8" });
+for (const name of repositoryVariables.trim().split("\n")) delete process.env[name];
+
 const roots: string[] = [];
 const identity = { name: "Branch Test", email: "branch@example.test" };
 
