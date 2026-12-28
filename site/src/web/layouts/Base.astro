@@ -135,6 +135,8 @@ const isCurrent = (page: string) => (page === "/" ? path === "/" : path.startsWi
      the bottom. Not a scroll box of its own: that would clip focus rings. In a very short window it simply grows. */
   aside {
     position: sticky;
+    /* The language list can reach over the content: without this, the numbers of a ranking's rows show through it. */
+    z-index: 1;
     top: 40px;
     align-self: start;
     display: flex;
