@@ -65,7 +65,8 @@ const PLACEHOLDER = t("badge.placeholder");
     </div>
     <p class="muted">{t("badge.explain")}</p>
 
-    <form id="badge-form" class="form">
+    {/* Not a <form>: there is nothing to submit, and Enter in its one text field would reload the page without the choices. */}
+    <div class="form">
       <div class="field grow">
         <label for="login">{t("badge.login")} <span class="muted">{t("badge.loginHint")}</span></label>
         <input id="login" autocomplete="off" spellcheck="false" placeholder={PLACEHOLDER} maxlength="39" />
@@ -78,7 +79,7 @@ const PLACEHOLDER = t("badge.placeholder");
         <label for="style" id="style-label">{t("badge.style")}</label>
         <Choice id="style" labelledby="style-label" options={styles} />
       </div>
-    </form>
+    </div>
 
     <h2 class="h">Markdown</h2>
     <div class="snippet">
