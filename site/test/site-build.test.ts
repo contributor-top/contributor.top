@@ -222,9 +222,9 @@ describe("site built from hostile data", () => {
     expect(sheets.size).toBe(1);
   });
 
-  it("starts the badge-link lookup inline on /find/, before the stylesheet, with the data from the build", () => {
+  it("starts the badge-link lookup inline on /find/, before the stylesheet and after every page switch, with the build's data", () => {
     const html = readFileSync(join(out, "find", "index.html"), "utf8");
-    const script = html.indexOf(`<script>${embedded("find")}</script>`);
+    const script = html.indexOf(`<script data-astro-rerun>${embedded("find")}</script>`);
     expect(script).toBeGreaterThan(0);
     expect(script).toBeLessThan(html.indexOf('<link rel="stylesheet"'));
     const meta = html.match(/<meta name="find-data" content="([^"]*)"/)?.[1] ?? "";
