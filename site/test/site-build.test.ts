@@ -43,6 +43,12 @@ const country = (slug: string, title: string, rows: ReturnType<typeof row>[]) =>
 /** Built HTML documents: every page, without the row fragments (pages/rows). */
 const documents = () => files(out).filter((f) => f.endsWith(".html") && !f.startsWith(join(out, "rows")));
 
+/** The text of every sitemap that the index names. */
+const sitemaps = () =>
+  [...readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(/[/](sitemap-[a-z]+[.]xml)</g)]
+    .map(([, name]) => readFileSync(join(out, name ?? ""), "utf8"))
+    .join("");
+
 /** An inline script as the pages carry it: minified from its source file. */
 const embedded = (name: string) => inlineScript(name, readFileSync(`src/web/scripts/${name}.js`, "utf8"));
 
@@ -371,9 +377,7 @@ describe("site built from hostile data", () => {
     expect(page("no_data")).toContain('<meta name="robots" content="noindex, follow">');
     expect(existsSync(join(out, "no_data", "all"))).toBe(false);
     expect(readFileSync(join(out, "robots.txt"), "utf8")).not.toMatch(/Disallow:.*(all|commits)/);
-    const sitemap = [...readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<[/]loc>/g)].map(
-      (m) => m[1],
-    );
+    const sitemap = [...sitemaps().matchAll(/<loc>([^<]+)<[/]loc>/g)].map((m) => m[1]);
     expect(tabs.filter((path) => !sitemap.includes(`${site}${path}`))).toEqual([]);
     expect(sitemap.filter((loc) => loc?.includes("/no_data/"))).toEqual([]);
     expect(new Set(sitemap).size).toBe(sitemap.length);
@@ -454,13 +458,33 @@ describe("site built from hostile data", () => {
       expect(existsSync(join(out, path, "index.html")), path).toBe(true);
     }
     expect(existsSync(join(out, "ru", "rows"))).toBe(false);
-    expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain("<loc>https://contributors.top/ru/world/</loc>");
+    expect(sitemaps()).toContain("<loc>https://contributors.top/ru/world/</loc>");
   });
 
   it("lists every tab of a country in the sitemap, each with the country's update time", () => {
-    const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
+    const sitemap = sitemaps();
     for (const tab of ["", "all/", "commits/"])
       expect(sitemap).toMatch(new RegExp(`<loc>https://contributors[.]top/ru/big_land/${tab}</loc><lastmod>20`));
+  });
+
+  it("splits the sitemap into English pages, translations and tabs, named in an index", () => {
+    const locs = (name: string) =>
+      [...readFileSync(join(out, name), "utf8").matchAll(/<loc>https:[/][/]contributors[.]top([^<]+)<[/]loc>/g)].map(
+        ([, path]) => path ?? "",
+      );
+    expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain("<sitemapindex ");
+    expect(locs("sitemap.xml")).toEqual(["/sitemap-main.xml", "/sitemap-translations.xml", "/sitemap-tabs.xml"]);
+    const isTab = (path: string) => /[/](?:all|commits)[/]$/.test(path);
+    const isTranslated = (path: string) => /^[/][a-z]{2}[/]/.test(path);
+    const main = locs("sitemap-main.xml");
+    expect(main).toEqual(expect.arrayContaining(["/", "/world/", "/badge/", "/big_land/"]));
+    expect(main.filter((path) => isTab(path) || isTranslated(path))).toEqual([]);
+    const translations = locs("sitemap-translations.xml");
+    expect(translations).toEqual(expect.arrayContaining(["/ru/", "/ru/big_land/"]));
+    expect(translations.filter((path) => isTab(path) || !isTranslated(path))).toEqual([]);
+    const tabs = locs("sitemap-tabs.xml");
+    expect(tabs).toEqual(expect.arrayContaining(["/big_land/all/", "/ru/big_land/commits/"]));
+    expect(tabs.filter((path) => !isTab(path))).toEqual([]);
   });
 
   it("links each page to itself in every language, and puts each in its own canonical URL", () => {
@@ -483,7 +507,7 @@ describe("site built from hostile data", () => {
     const pages = files(out).filter((f) => f.endsWith(".html"));
     expect(pages.length).toBeGreaterThan(100);
     for (const file of pages) expect(slashless(readFileSync(file, "utf8")), file).toEqual([]);
-    expect(slashless(readFileSync(join(out, "sitemap.xml"), "utf8"))).toEqual([]);
+    expect(slashless(sitemaps())).toEqual([]);
     expect(slashless('<a href="/badge">')).toEqual(["/badge"]);
     expect(slashless("https://contributors.top/ru/world")).toEqual(["/ru/world"]);
   });
