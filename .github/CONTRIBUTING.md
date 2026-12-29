@@ -4,7 +4,7 @@ Thanks for helping! Every change starts with an issue and lands through a pull r
 
 ## Add a country or city
 
-The easiest way is an [Add a country](https://github.com/contributor-top/contributor.top/issues/new?template=add-country.yml)
+The easiest way is an [Add a country](https://github.com/contributors-top/contributors.top/issues/new?template=add-country.yml)
 issue. To edit presets yourself:
 
 1. Copy `presets/_template.yml` to `presets/<slug>.yml` (lowercase letters, digits and `_`), or open the existing file.
@@ -15,7 +15,7 @@ issue. To edit presets yourself:
 
 ## Add a language or fix a translation
 
-Open an [Add a language or fix a translation](https://github.com/contributor-top/contributor.top/issues/new?template=translation.yml)
+Open an [Add a language or fix a translation](https://github.com/contributors-top/contributors.top/issues/new?template=translation.yml)
 issue, or edit the files yourself in `site/src/web/i18n/`:
 
 1. `<code>.json` holds the site's texts (`en.json` is the source; copy it and translate the values). Keep every

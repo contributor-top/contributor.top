@@ -1,13 +1,13 @@
 ---
 title: Metodologia
-description: Jak contributor.top wybiera i szereguje użytkowników GitHuba.
+description: Jak contributors.top wybiera i szereguje użytkowników GitHuba.
 ---
 
 # Metodologia
 
 ## Kogo uwzględniamy
 
-1. Dla każdego kraju szukamy na GitHubie użytkowników, których **lokalizacja** w profilu pasuje do kraju lub jednego z jego miast. Lista nazw lokalizacji dla każdego kraju znajduje się w [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) i jest otwarta na pull requesty.
+1. Dla każdego kraju szukamy na GitHubie użytkowników, których **lokalizacja** w profilu pasuje do kraju lub jednego z jego miast. Lista nazw lokalizacji dla każdego kraju znajduje się w [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) i jest otwarta na pull requesty.
 2. Wyszukiwarka GitHuba nie potrafi sortować według kontrybucji, więc spośród wszystkich pasujących bierzemy **{{consider}} najczęściej obserwowanych użytkowników** i szeregujemy tylko ich. Na stronie każdego kraju podana jest rzeczywista liczba obserwujących najmniej obserwowanej z uwzględnionych osób.
 3. Organizacje i boty są pomijane.
 4. Każda osoba należy do dokładnie **jednego** kraju: pierwszego, który wymienia lokalizacja w jej profilu. Jeśli podano kilka krajów, liczy się tylko pierwszy.
@@ -40,7 +40,7 @@ GitHub podaje prywatną aktywność jako jedną liczbę, której nie da się roz
 
 ## Jak sprawdzić rankingi
 
-Rankingi kierują się wyłącznie tymi regułami i kolejnością opisaną wyżej; nikogo nie przesuwamy ręcznie. Progi pochodzą z [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), a jedyna ręczna lista w tym pliku, `denylist_ids`, zmienia się tylko przez publiczny pull request. Liczby zebrane dla każdego kraju są w [gałęzi `data`](https://github.com/contributor-top/contributor.top/tree/data) repozytorium, więc każdy ranking można przeliczyć i sprawdzić.
+Rankingi kierują się wyłącznie tymi regułami i kolejnością opisaną wyżej; nikogo nie przesuwamy ręcznie. Progi pochodzą z [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), a jedyna ręczna lista w tym pliku, `denylist_ids`, zmienia się tylko przez publiczny pull request. Liczby zebrane dla każdego kraju są w [gałęzi `data`](https://github.com/contributors-top/contributors.top/tree/data) repozytorium, więc każdy ranking można przeliczyć i sprawdzić.
 
 ## Dlaczego mnie nie ma na liście?
 

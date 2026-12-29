@@ -5,7 +5,7 @@
 
   "site.tagline": "Найактивніші користувачі GitHub за країнами",
   "site.description": "Найактивніші користувачі GitHub у кожній країні за публічним внеском за останні 12 місяців.",
-  "site.notice": "На початку 2027 року рейтинги переїдуть на contributor[s].top.",
+  "site.notice": "Ми переїхали з contributor.top на contributor[s].top. Перевірте свої бейджі.",
   "nav.label": "Головне меню",
   "nav.countries": "Країни",
   "nav.world": "Світ",
@@ -113,7 +113,7 @@
   },
   "row.privateShare": "Приватний внесок: {n}%, перевірити не можна (позначаємо від {limit}%).",
 
-  "badge.title": "Отримайте бейдж contributor.top",
+  "badge.title": "Отримайте бейдж contributors.top",
   "badge.description": "Додайте в README профілю GitHub бейдж із вашим місцем серед найактивніших користувачів GitHub вашої країни.",
   "badge.h1": "Отримайте бейдж",
   "badge.intro": "Покажіть своє місце в README профілю GitHub. Бейдж оновлюється сам під час кожного оновлення вашої країни.",

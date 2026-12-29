@@ -50,7 +50,7 @@ const isCurrent = (page: string) => (page === "/" ? path === "/" : path.startsWi
     {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={codeOf(l)} href={urlIn(l)} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={urlIn(DEFAULT_LANG)} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="contributor.top" />
+    <meta property="og:site_name" content="contributors.top" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -81,7 +81,7 @@ const isCurrent = (page: string) => (page === "/" ? path === "/" : path.startsWi
       {/* Kept across page switches within a language; another language brings its own. */}
       <aside transition:persist={`sidebar-${lang}`}>
         <div class="brand">
-          <a class="logo" href={href("/")}>contributor<span>.top</span></a>
+          <a class="logo" href={href("/")}>contributors<span>.top</span></a>
           <p class="tagline muted">{t("site.tagline")}</p>
         </div>
         <nav class="main" aria-label={t("nav.label")}>

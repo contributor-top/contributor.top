@@ -1,13 +1,13 @@
 ---
 title: Metodoloji
-description: contributor.top'un GitHub kullanıcılarını nasıl seçtiği ve sıraladığı.
+description: contributors.top'un GitHub kullanıcılarını nasıl seçtiği ve sıraladığı.
 ---
 
 # Metodoloji
 
 ## Kimler değerlendiriliyor
 
-1. Her ülke için GitHub'da profil **konumu** o ülkeyle ya da şehirlerinden biriyle eşleşen kullanıcıları ararız. Her ülkenin konum ifadeleri listesi [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) içindedir ve pull request'lere açıktır.
+1. Her ülke için GitHub'da profil **konumu** o ülkeyle ya da şehirlerinden biriyle eşleşen kullanıcıları ararız. Her ülkenin konum ifadeleri listesi [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) içindedir ve pull request'lere açıktır.
 2. GitHub araması katkılara göre sıralama yapamaz; bu yüzden eşleşen herkes arasından **en çok takipçisi olan {{consider}} kullanıcıyı** alır ve yalnızca onları sıralarız. Her ülke sayfası, değerlendirilenler arasında en az takipçisi olan kişinin gerçek takipçi sayısını gösterir.
 3. Kuruluşlar ve botlar hariç tutulur.
 4. Herkes tam olarak **bir** ülkeye aittir: profil konumunda adı geçen ilk ülkeye. Birden fazla ülke yazılıysa yalnızca ilki sayılır.
@@ -40,7 +40,7 @@ GitHub özel etkinliği bölünemeyen ve doğrulanamayan tek bir sayı olarak bi
 
 ## Sıralamaları doğrulamak
 
-Sıralamalar yalnızca bu kurallara ve yukarıdaki sıralama düzenine uyar; kimse elle yer değiştirmez. Eşikler [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml) dosyasından gelir ve içindeki tek elle tutulan liste olan `denylist_ids` yalnızca herkese açık bir pull request ile değişir. Her ülke için toplanan sayılar deponun [`data` dalında](https://github.com/contributor-top/contributor.top/tree/data) bulunur; böylece her sıralama yeniden hesaplanıp doğrulanabilir.
+Sıralamalar yalnızca bu kurallara ve yukarıdaki sıralama düzenine uyar; kimse elle yer değiştirmez. Eşikler [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml) dosyasından gelir ve içindeki tek elle tutulan liste olan `denylist_ids` yalnızca herkese açık bir pull request ile değişir. Her ülke için toplanan sayılar deponun [`data` dalında](https://github.com/contributors-top/contributors.top/tree/data) bulunur; böylece her sıralama yeniden hesaplanıp doğrulanabilir.
 
 ## Neden listede değilim?
 

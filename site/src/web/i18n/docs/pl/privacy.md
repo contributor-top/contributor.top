@@ -1,6 +1,6 @@
 ---
 title: Prywatność i rezygnacja
-description: Jakich danych używa contributor.top i jak z niego zniknąć.
+description: Jakich danych używa contributors.top i jak z niego zniknąć.
 ---
 
 # Prywatność i rezygnacja
@@ -11,11 +11,11 @@ Tylko publicznych danych z profili GitHub: numerycznego ID konta, loginu, liczby
 
 ## Jak się usunąć
 
-Ustaw na GitHubie status z wiadomością zawierającą `contributor.top opt-out`, widoczny dla wszystkich, z opcją „Clear after: Don't clear”. Znikniesz ze wszystkich rankingów i odznak przy następnej aktualizacji twojego kraju (w ciągu około dwóch dni); jeśli aktualizacja twojego kraju wciąż się nie udaje, status i tak jest sprawdzany na początku każdego uruchomienia kolektora. Potem możesz usunąć status; rezygnacja pozostaje w mocy.
+Ustaw na GitHubie status z wiadomością zawierającą `contributors.top opt-out`, widoczny dla wszystkich, z opcją „Clear after: Don't clear”. Znikniesz ze wszystkich rankingów i odznak przy następnej aktualizacji twojego kraju (w ciągu około dwóch dni); jeśli aktualizacja twojego kraju wciąż się nie udaje, status i tak jest sprawdzany na początku każdego uruchomienia kolektora. Potem możesz usunąć status; rezygnacja pozostaje w mocy.
 
 Celowo nie ma formularza ani issue do wypełnienia: publiczna prośba na zawsze powiązałaby twój login z usunięciem. Status nie wymaga kontaktu z nami i jest odczytywany tylko z twojego własnego profilu, więc nikt nie może usunąć ani dodać nikogo innego.
 
-Przechowujemy tylko hash z kluczem twojego ID konta, aby nie dodać cię z powrotem, w zaszyfrowanej liście, która przy każdym uruchomieniu jest szyfrowana na nowo: nie da się z niej odczytać ani kto, ani ile osób zrezygnowało, ani kiedy. Aby wrócić, ustaw status zawierający `contributor.top opt-in`.
+Przechowujemy tylko hash z kluczem twojego ID konta, aby nie dodać cię z powrotem, w zaszyfrowanej liście, która przy każdym uruchomieniu jest szyfrowana na nowo: nie da się z niej odczytać ani kto, ani ile osób zrezygnowało, ani kiedy. Aby wrócić, ustaw status zawierający `contributors.top opt-in`.
 
 ## Czego nie możemy kontrolować
 
@@ -23,4 +23,4 @@ Kopii zrobionych przed usunięciem: starych commitów publicznego repozytorium, 
 
 ## Kontakt
 
-Pytania dotyczące tej strony: [otwórz issue](https://github.com/contributor-top/contributor.top/issues).
+Pytania dotyczące tej strony: [otwórz issue](https://github.com/contributors-top/contributors.top/issues).

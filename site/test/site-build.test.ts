@@ -328,7 +328,7 @@ describe("site built from hostile data", () => {
     const ld = JSON.parse(world.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? "{}");
     const [dataset, list] = ld["@graph"] ?? [];
     expect(dataset["@type"]).toBe("Dataset");
-    expect(dataset.url).toBe("https://contributor.top/world/");
+    expect(dataset.url).toBe("https://contributors.top/world/");
     expect(dataset.dateModified).toMatch(/^20[0-9]{2}-/);
     expect(list["@type"]).toBe("ItemList");
     expect(list.itemListElement[0].position).toBe(1);
@@ -336,7 +336,7 @@ describe("site built from hostile data", () => {
 
   it("offers search engines every tab of a country under its own address, in every language", () => {
     const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
-    const site = "https://contributor.top";
+    const site = "https://contributors.top";
     const escaped = (text: string) => text.replace(/[/.]/g, "[$&]");
     for (const lang of ["", "/ru"]) {
       for (const tab of ["", "all/", "commits/"]) {
@@ -362,7 +362,7 @@ describe("site built from hostile data", () => {
 
   it("keeps structured data and the sitemap in step with what is offered to search engines", () => {
     const page = (path: string) => readFileSync(join(out, path, "index.html"), "utf8");
-    const site = "https://contributor.top";
+    const site = "https://contributors.top";
     const tabs = ["", "/ru"].flatMap((lang) => ["", "all/", "commits/"].map((tab) => `${lang}/big_land/${tab}`));
     // Structured data describes the country once, on its main ranking.
     expect(page("big_land")).toContain('"@type":"BreadcrumbList"');
@@ -415,10 +415,17 @@ describe("site built from hostile data", () => {
     expect(page("big_land")).toMatch(/<h1[^>]*>Big Land<[/]h1>/);
     expect(page("world")).toMatch(/<h1[^>]*>World<[/]h1>/);
     // No page puts the site name after its title.
-    expect(page("badge")).toContain("<title>Get your contributor.top badge</title>");
-    for (const file of documents()) expect(readFileSync(file, "utf8"), file).not.toMatch(/[|] contributor[.]top</);
+    expect(page("badge")).toContain("<title>Get your contributors.top badge</title>");
+    for (const file of documents()) expect(readFileSync(file, "utf8"), file).not.toMatch(/[|] contributors[.]top</);
     // A country still collecting is out of search results: it keeps the plain title.
     expect(page("no_data")).toContain("<title>Most active GitHub users in No Data</title>");
+  });
+
+  it("announces the move from the old address only on the badge page, in every language", () => {
+    const old = documents().filter((file) => /contributor[.]top/.test(readFileSync(file, "utf8")));
+    expect(old.length).toBeGreaterThan(1);
+    for (const file of old) expect(file).toMatch(/[/]badge[/]index[.]html$/);
+    expect(old).toHaveLength(documents().filter((file) => file.endsWith("/badge/index.html")).length);
   });
 
   it("states the rules of Methodology with the numbers the collector uses, in every language", () => {
@@ -447,20 +454,20 @@ describe("site built from hostile data", () => {
       expect(existsSync(join(out, path, "index.html")), path).toBe(true);
     }
     expect(existsSync(join(out, "ru", "rows"))).toBe(false);
-    expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain("<loc>https://contributor.top/ru/world/</loc>");
+    expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain("<loc>https://contributors.top/ru/world/</loc>");
   });
 
   it("lists every tab of a country in the sitemap, each with the country's update time", () => {
     const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
     for (const tab of ["", "all/", "commits/"])
-      expect(sitemap).toMatch(new RegExp(`<loc>https://contributor[.]top/ru/big_land/${tab}</loc><lastmod>20`));
+      expect(sitemap).toMatch(new RegExp(`<loc>https://contributors[.]top/ru/big_land/${tab}</loc><lastmod>20`));
   });
 
   it("links each page to itself in every language, and puts each in its own canonical URL", () => {
     const html = readFileSync(join(out, "ru", "cote_divoire", "index.html"), "utf8");
-    expect(html).toContain('<link rel="canonical" href="https://contributor.top/ru/cote_divoire/">');
-    expect(html).toContain('<link rel="alternate" hreflang="en" href="https://contributor.top/cote_divoire/">');
-    expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://contributor.top/cote_divoire/">');
+    expect(html).toContain('<link rel="canonical" href="https://contributors.top/ru/cote_divoire/">');
+    expect(html).toContain('<link rel="alternate" hreflang="en" href="https://contributors.top/cote_divoire/">');
+    expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://contributors.top/cote_divoire/">');
     // Pages kept out of search results name no other versions.
     expect(readFileSync(join(out, "ru", "find", "index.html"), "utf8")).not.toContain('rel="alternate"');
   });
@@ -470,7 +477,7 @@ describe("site built from hostile data", () => {
     // URL or sitemap entry without the slash would send every visitor and crawler through it (#208).
     const isPage = (path: string) => !/[.][a-z0-9]+$/.test(path);
     const slashless = (text: string) =>
-      [...text.matchAll(/(?:href="|https:[/][/]contributor[.]top)([/][^"<>\s?#]*)/g)]
+      [...text.matchAll(/(?:href="|https:[/][/]contributors[.]top)([/][^"<>\s?#]*)/g)]
         .map((m) => m[1] ?? "")
         .filter((path) => isPage(path) && !path.endsWith("/"));
     const pages = files(out).filter((f) => f.endsWith(".html"));
@@ -478,7 +485,7 @@ describe("site built from hostile data", () => {
     for (const file of pages) expect(slashless(readFileSync(file, "utf8")), file).toEqual([]);
     expect(slashless(readFileSync(join(out, "sitemap.xml"), "utf8"))).toEqual([]);
     expect(slashless('<a href="/badge">')).toEqual(["/badge"]);
-    expect(slashless("https://contributor.top/ru/world")).toEqual(["/ru/world"]);
+    expect(slashless("https://contributors.top/ru/world")).toEqual(["/ru/world"]);
   });
 
   it("colors the browser's bar like the page in either theme, whatever the system prefers", () => {

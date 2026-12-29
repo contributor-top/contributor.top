@@ -1,13 +1,13 @@
 ---
 title: Phương pháp
-description: Cách contributor.top chọn và xếp hạng người dùng GitHub.
+description: Cách contributors.top chọn và xếp hạng người dùng GitHub.
 ---
 
 # Phương pháp
 
 ## Ai được xét
 
-1. Với mỗi quốc gia, chúng tôi tìm trên GitHub những người dùng có **vị trí** trong hồ sơ khớp với quốc gia đó hoặc một trong các thành phố của nó. Danh sách chuỗi vị trí của từng quốc gia nằm trong [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) và luôn sẵn sàng nhận pull request.
+1. Với mỗi quốc gia, chúng tôi tìm trên GitHub những người dùng có **vị trí** trong hồ sơ khớp với quốc gia đó hoặc một trong các thành phố của nó. Danh sách chuỗi vị trí của từng quốc gia nằm trong [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) và luôn sẵn sàng nhận pull request.
 2. Tìm kiếm của GitHub không sắp xếp được theo đóng góp, nên trong số những người khớp, chúng tôi lấy **{{consider}} người dùng có nhiều người theo dõi nhất** và chỉ xếp hạng họ. Trang của mỗi quốc gia hiển thị số người theo dõi thực tế của người có ít người theo dõi nhất trong số những người được xét.
 3. Tổ chức và bot bị loại.
 4. Mỗi người thuộc đúng **một** quốc gia: quốc gia đầu tiên được nhắc đến trong vị trí trên hồ sơ. Nếu có nhiều quốc gia, chỉ quốc gia đầu tiên được tính.
@@ -40,7 +40,7 @@ GitHub báo cáo hoạt động riêng tư dưới dạng một con số duy nh�
 
 ## Kiểm tra bảng xếp hạng
 
-Bảng xếp hạng chỉ tuân theo các quy tắc này và thứ tự ở trên; không ai bị di chuyển thủ công. Các ngưỡng lấy từ [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), và danh sách thủ công duy nhất trong đó, `denylist_ids`, chỉ thay đổi qua một pull request công khai. Số liệu thu thập cho mỗi quốc gia nằm trong [nhánh `data`](https://github.com/contributor-top/contributor.top/tree/data) của kho mã, nên mọi bảng xếp hạng đều có thể tính lại và kiểm tra.
+Bảng xếp hạng chỉ tuân theo các quy tắc này và thứ tự ở trên; không ai bị di chuyển thủ công. Các ngưỡng lấy từ [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), và danh sách thủ công duy nhất trong đó, `denylist_ids`, chỉ thay đổi qua một pull request công khai. Số liệu thu thập cho mỗi quốc gia nằm trong [nhánh `data`](https://github.com/contributors-top/contributors.top/tree/data) của kho mã, nên mọi bảng xếp hạng đều có thể tính lại và kiểm tra.
 
 ## Vì sao tôi không có trong danh sách?
 

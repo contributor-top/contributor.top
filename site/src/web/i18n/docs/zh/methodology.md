@@ -1,13 +1,13 @@
 ---
 title: 方法说明
-description: contributor.top 如何筛选 GitHub 用户并进行排名。
+description: contributors.top 如何筛选 GitHub 用户并进行排名。
 ---
 
 # 方法说明
 
 ## 哪些人会被收录
 
-1. 对于每个国家，我们在 GitHub 上搜索个人资料中**所在地**与该国家或其某个城市匹配的用户。每个国家的所在地字符串列表位于 [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets)，欢迎提交拉取请求。
+1. 对于每个国家，我们在 GitHub 上搜索个人资料中**所在地**与该国家或其某个城市匹配的用户。每个国家的所在地字符串列表位于 [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets)，欢迎提交拉取请求。
 2. GitHub 搜索无法按贡献排序，因此在所有匹配的用户中，我们只取**关注者最多的 {{consider}} 位用户**进行排名。每个国家的页面都会显示被考察者中关注者最少的那位的实际关注者数。
 3. 组织和机器人账号不包括在内。
 4. 每个人只属于**一个**国家：即个人资料所在地中最先提到的那个国家。如果列出了多个国家，只计第一个。
@@ -40,7 +40,7 @@ GitHub 只以一个无法拆分、也无法核实的数字报告私有活动，�
 
 ## 如何核对排名
 
-排名只遵循这些规则和上述排序方式，不会手动调整任何人的位置。各项阈值来自 [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml)，其中唯一的手动名单 `denylist_ids` 只能通过公开的拉取请求修改。为每个国家收集的数字都在仓库的 [`data` 分支](https://github.com/contributor-top/contributor.top/tree/data)中，因此任何排名都可以重新计算并核对。
+排名只遵循这些规则和上述排序方式，不会手动调整任何人的位置。各项阈值来自 [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml)，其中唯一的手动名单 `denylist_ids` 只能通过公开的拉取请求修改。为每个国家收集的数字都在仓库的 [`data` 分支](https://github.com/contributors-top/contributors.top/tree/data)中，因此任何排名都可以重新计算并核对。
 
 ## 为什么我不在榜上？
 

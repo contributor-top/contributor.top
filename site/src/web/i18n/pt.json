@@ -5,7 +5,7 @@
 
   "site.tagline": "Os usuários mais ativos do GitHub por país",
   "site.description": "Os usuários mais ativos do GitHub em cada país, classificados por contribuições públicas nos últimos 12 meses.",
-  "site.notice": "Os rankings vão se mudar para contributor[s].top no início de 2027.",
+  "site.notice": "Mudamos de contributor.top para contributor[s].top. Verifique seus badges.",
   "nav.label": "Principal",
   "nav.countries": "Países",
   "nav.world": "Mundo",
@@ -106,7 +106,7 @@
   },
   "row.privateShare": "{n}% privado, não pode ser verificado (marcado a partir de {limit}%).",
 
-  "badge.title": "Obtenha seu badge do contributor.top",
+  "badge.title": "Obtenha seu badge do contributors.top",
   "badge.description": "Adicione ao README do seu perfil do GitHub um badge com a sua posição entre os usuários mais ativos do GitHub no seu país.",
   "badge.h1": "Obtenha seu badge",
   "badge.intro": "Mostre sua posição no README do seu perfil do GitHub. O badge se atualiza sozinho sempre que o seu país é atualizado.",

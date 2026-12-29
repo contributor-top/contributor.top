@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { languageLink } from "../src/web/lib/language-link.ts";
 
 const at = (address: string) => {
-  const { pathname, search, hash } = new URL(address, "https://contributor.top");
+  const { pathname, search, hash } = new URL(address, "https://contributors.top");
   return { pathname, search, hash };
 };
 

@@ -1,13 +1,13 @@
 ---
 title: Méthodologie
-description: Comment contributor.top sélectionne et classe les utilisateurs GitHub.
+description: Comment contributors.top sélectionne et classe les utilisateurs GitHub.
 ---
 
 # Méthodologie
 
 ## Qui est pris en compte
 
-1. Pour chaque pays, nous cherchons sur GitHub les utilisateurs dont la **localisation** du profil correspond au pays ou à l'une de ses villes. La liste des chaînes de localisation de chaque pays se trouve dans [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) et est ouverte aux pull requests.
+1. Pour chaque pays, nous cherchons sur GitHub les utilisateurs dont la **localisation** du profil correspond au pays ou à l'une de ses villes. La liste des chaînes de localisation de chaque pays se trouve dans [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) et est ouverte aux pull requests.
 2. La recherche GitHub ne permet pas de trier par contributions : parmi toutes les personnes qui correspondent, nous prenons donc les **{{consider}} utilisateurs les plus suivis** et ne classons qu'eux. Chaque page de pays indique le nombre réel d'abonnés de la personne la moins suivie prise en compte.
 3. Les organisations et les bots sont exclus.
 4. Chaque personne appartient à **un seul** pays : le premier mentionné dans la localisation de son profil. Si plusieurs pays sont indiqués, seul le premier compte.
@@ -40,7 +40,7 @@ GitHub fournit l'activité privée sous la forme d'un seul nombre, impossible à
 
 ## Vérifier les classements
 
-Les classements suivent uniquement ces règles et l'ordre ci-dessus ; personne n'est déplacé à la main. Les seuils viennent de [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), dont la seule liste manuelle, `denylist_ids`, ne change que par une pull request publique. Les nombres collectés pour chaque pays se trouvent dans la [branche `data`](https://github.com/contributor-top/contributor.top/tree/data) du dépôt : tout classement peut être recalculé et vérifié.
+Les classements suivent uniquement ces règles et l'ordre ci-dessus ; personne n'est déplacé à la main. Les seuils viennent de [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), dont la seule liste manuelle, `denylist_ids`, ne change que par une pull request publique. Les nombres collectés pour chaque pays se trouvent dans la [branche `data`](https://github.com/contributors-top/contributors.top/tree/data) du dépôt : tout classement peut être recalculé et vérifié.
 
 ## Pourquoi je ne suis pas dans la liste ?
 

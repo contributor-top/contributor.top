@@ -59,7 +59,7 @@ function bestRanks(countries: readonly CountryData[], tab: Tab): Map<string, Bes
 
 const badge = (message: string, color: string): Badge => ({
   schemaVersion: 1,
-  label: "contributor.top",
+  label: "contributors.top",
   message,
   color,
   namedLogo: "github",

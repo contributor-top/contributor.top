@@ -5,7 +5,7 @@
 
   "site.tagline": "Người dùng GitHub tích cực nhất theo quốc gia",
   "site.description": "Những người dùng GitHub tích cực nhất ở mỗi quốc gia, xếp hạng theo đóng góp công khai trong 12 tháng qua.",
-  "site.notice": "Bảng xếp hạng sẽ chuyển sang contributor[s].top vào đầu năm 2027.",
+  "site.notice": "Chúng tôi đã chuyển từ contributor.top sang contributor[s].top. Vui lòng kiểm tra huy hiệu của bạn.",
   "nav.label": "Menu chính",
   "nav.countries": "Quốc gia",
   "nav.world": "Thế giới",
@@ -82,7 +82,7 @@
   "row.private": { "other": "{n} đóng góp riêng tư" },
   "row.privateShare": "{n}% riêng tư, không thể kiểm chứng (đánh dấu từ {limit}%).",
 
-  "badge.title": "Nhận huy hiệu contributor.top của bạn",
+  "badge.title": "Nhận huy hiệu contributors.top của bạn",
   "badge.description": "Thêm vào README hồ sơ GitHub một huy hiệu thể hiện thứ hạng của bạn trong số những người dùng GitHub tích cực nhất ở quốc gia của bạn.",
   "badge.h1": "Nhận huy hiệu của bạn",
   "badge.intro": "Hiển thị thứ hạng của bạn trong README hồ sơ GitHub. Huy hiệu tự cập nhật mỗi khi quốc gia của bạn được cập nhật.",

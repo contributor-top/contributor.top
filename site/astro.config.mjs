@@ -99,7 +99,7 @@ const others = languages.filter((lang) => lang !== "en");
 
 export default defineConfig({
   integrations: [postProcess],
-  site: "https://contributor.top",
+  site: "https://contributors.top",
   i18n: {
     locales: languages,
     defaultLocale: "en",

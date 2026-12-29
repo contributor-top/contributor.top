@@ -1,6 +1,6 @@
 ---
 title: Quyền riêng tư và rút khỏi bảng xếp hạng
-description: contributor.top dùng dữ liệu gì và cách để được gỡ khỏi bảng xếp hạng.
+description: contributors.top dùng dữ liệu gì và cách để được gỡ khỏi bảng xếp hạng.
 ---
 
 # Quyền riêng tư và rút khỏi bảng xếp hạng
@@ -11,11 +11,11 @@ Chỉ dữ liệu công khai từ hồ sơ GitHub: ID tài khoản dạng số, 
 
 ## Tự gỡ mình khỏi bảng xếp hạng
 
-Đặt trạng thái GitHub của bạn thành một thông điệp có chứa `contributor.top opt-out`, hiển thị với mọi người, với "Clear after: Don't clear". Bạn sẽ bị gỡ khỏi mọi bảng xếp hạng và huy hiệu vào lần cập nhật kế tiếp của quốc gia bạn (trong khoảng hai ngày); nếu việc cập nhật quốc gia của bạn liên tục thất bại, trạng thái vẫn được kiểm tra ở đầu mỗi lần chạy trình thu thập. Sau đó bạn có thể xóa trạng thái; việc rút lui vẫn được giữ nguyên.
+Đặt trạng thái GitHub của bạn thành một thông điệp có chứa `contributors.top opt-out`, hiển thị với mọi người, với "Clear after: Don't clear". Bạn sẽ bị gỡ khỏi mọi bảng xếp hạng và huy hiệu vào lần cập nhật kế tiếp của quốc gia bạn (trong khoảng hai ngày); nếu việc cập nhật quốc gia của bạn liên tục thất bại, trạng thái vẫn được kiểm tra ở đầu mỗi lần chạy trình thu thập. Sau đó bạn có thể xóa trạng thái; việc rút lui vẫn được giữ nguyên.
 
 Chúng tôi cố ý không có biểu mẫu hay issue nào để điền: một yêu cầu công khai sẽ gắn tên đăng nhập của bạn với việc gỡ bỏ mãi mãi. Trạng thái không cần bạn liên hệ với chúng tôi và chỉ được đọc từ hồ sơ của chính bạn, nên không ai có thể gỡ hay thêm người khác.
 
-Chúng tôi chỉ giữ một hash có khóa của ID tài khoản để bạn không bị thêm lại, trong một danh sách được mã hóa và được mã hóa lại ở mỗi lần chạy: từ danh sách đó không thể biết ai, bao nhiêu người đã rút lui, hay vào lúc nào. Để quay lại, hãy đặt trạng thái có chứa `contributor.top opt-in`.
+Chúng tôi chỉ giữ một hash có khóa của ID tài khoản để bạn không bị thêm lại, trong một danh sách được mã hóa và được mã hóa lại ở mỗi lần chạy: từ danh sách đó không thể biết ai, bao nhiêu người đã rút lui, hay vào lúc nào. Để quay lại, hãy đặt trạng thái có chứa `contributors.top opt-in`.
 
 ## Những gì chúng tôi không kiểm soát được
 
@@ -23,4 +23,4 @@ Các bản sao được tạo trước khi gỡ: commit cũ của repository cô
 
 ## Liên hệ
 
-Câu hỏi về trang này: [mở một issue](https://github.com/contributor-top/contributor.top/issues).
+Câu hỏi về trang này: [mở một issue](https://github.com/contributors-top/contributors.top/issues).

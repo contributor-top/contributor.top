@@ -5,7 +5,7 @@
 
   "site.tagline": "Pengguna GitHub paling aktif per negara",
   "site.description": "Pengguna GitHub paling aktif di setiap negara, diurutkan berdasarkan kontribusi publik selama 12 bulan terakhir.",
-  "site.notice": "Peringkat akan pindah ke contributor[s].top pada awal 2027.",
+  "site.notice": "Kami telah pindah dari contributor.top ke contributor[s].top. Silakan periksa badge Anda.",
   "nav.label": "Menu utama",
   "nav.countries": "Negara",
   "nav.world": "Dunia",
@@ -82,7 +82,7 @@
   "row.private": { "other": "{n} kontribusi privat" },
   "row.privateShare": "{n}% privat, tidak dapat diperiksa (ditandai mulai {limit}%).",
 
-  "badge.title": "Dapatkan badge contributor.top Anda",
+  "badge.title": "Dapatkan badge contributors.top Anda",
   "badge.description": "Tambahkan badge berisi peringkat Anda di antara pengguna GitHub paling aktif di negara Anda ke README profil GitHub Anda.",
   "badge.h1": "Dapatkan badge Anda",
   "badge.intro": "Tampilkan peringkat Anda di README profil GitHub. Badge diperbarui otomatis setiap kali negara Anda diperbarui.",

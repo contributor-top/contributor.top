@@ -1,13 +1,13 @@
 ---
 title: Methodology
-description: How contributor.top selects and ranks GitHub users.
+description: How contributors.top selects and ranks GitHub users.
 ---
 
 # Methodology
 
 ## Who is considered
 
-1. For every country we search GitHub for users whose profile **location** matches the country or one of its cities. The list of location strings for each country lives in [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) and is open to pull requests.
+1. For every country we search GitHub for users whose profile **location** matches the country or one of its cities. The list of location strings for each country lives in [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) and is open to pull requests.
 2. GitHub search cannot sort by contributions, so among everyone who matches we take the **{{consider}} most-followed users** and rank only them. Each country page shows the actual follower count of the least-followed person considered.
 3. Organizations and bots are excluded.
 4. Everyone belongs to exactly **one** country: the first one their profile location mentions. If several countries are listed, only the first counts.
@@ -40,7 +40,7 @@ GitHub reports private activity as a single number that cannot be split or verif
 
 ## Checking the rankings
 
-The rankings follow only these rules and the order above; no one is moved by hand. The thresholds come from [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), and its only manual list, `denylist_ids`, changes only by a public pull request. The numbers collected for every country are in the [`data` branch](https://github.com/contributor-top/contributor.top/tree/data) of the repository, so any ranking can be recomputed and checked.
+The rankings follow only these rules and the order above; no one is moved by hand. The thresholds come from [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), and its only manual list, `denylist_ids`, changes only by a public pull request. The numbers collected for every country are in the [`data` branch](https://github.com/contributors-top/contributors.top/tree/data) of the repository, so any ranking can be recomputed and checked.
 
 ## Why am I not listed?
 

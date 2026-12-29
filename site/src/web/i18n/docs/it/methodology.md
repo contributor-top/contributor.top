@@ -1,13 +1,13 @@
 ---
 title: Metodologia
-description: Come contributor.top seleziona e classifica gli utenti GitHub.
+description: Come contributors.top seleziona e classifica gli utenti GitHub.
 ---
 
 # Metodologia
 
 ## Chi viene considerato
 
-1. Per ogni paese cerchiamo su GitHub gli utenti la cui **località** nel profilo corrisponde al paese o a una delle sue città. L'elenco delle stringhe di località di ogni paese si trova in [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) ed è aperto alle pull request.
+1. Per ogni paese cerchiamo su GitHub gli utenti la cui **località** nel profilo corrisponde al paese o a una delle sue città. L'elenco delle stringhe di località di ogni paese si trova in [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) ed è aperto alle pull request.
 2. La ricerca di GitHub non può ordinare per contributi, quindi tra tutte le persone che corrispondono prendiamo i **{{consider}} utenti più seguiti** e classifichiamo solo loro. Ogni pagina di paese mostra il numero effettivo di follower della persona meno seguita tra quelle considerate.
 3. Organizzazioni e bot sono esclusi.
 4. Ogni persona appartiene a **un solo** paese: il primo menzionato nella località del suo profilo. Se sono indicati più paesi, conta solo il primo.
@@ -40,7 +40,7 @@ GitHub riporta l'attività privata come un unico numero che non si può scomporr
 
 ## Verificare le classifiche
 
-Le classifiche seguono solo queste regole e l'ordine indicato sopra; nessuno viene spostato a mano. Le soglie vengono da [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), e la sua unica lista manuale, `denylist_ids`, cambia solo tramite una pull request pubblica. I numeri raccolti per ogni paese sono nel [branch `data`](https://github.com/contributor-top/contributor.top/tree/data) del repository, quindi ogni classifica si può ricalcolare e verificare.
+Le classifiche seguono solo queste regole e l'ordine indicato sopra; nessuno viene spostato a mano. Le soglie vengono da [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), e la sua unica lista manuale, `denylist_ids`, cambia solo tramite una pull request pubblica. I numeri raccolti per ogni paese sono nel [branch `data`](https://github.com/contributors-top/contributors.top/tree/data) del repository, quindi ogni classifica si può ricalcolare e verificare.
 
 ## Perché non sono in lista?
 

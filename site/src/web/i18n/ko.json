@@ -5,7 +5,7 @@
 
   "site.tagline": "국가별 가장 활발한 GitHub 사용자",
   "site.description": "국가별로 가장 활발한 GitHub 사용자를 최근 12개월간의 공개 기여 수 기준으로 순위를 매깁니다.",
-  "site.notice": "순위는 2027년 초에 contributor[s].top으로 이전합니다.",
+  "site.notice": "contributor.top에서 contributor[s].top으로 이전했습니다. 배지를 확인해 주세요.",
   "nav.label": "주 메뉴",
   "nav.countries": "국가",
   "nav.world": "세계",
@@ -82,7 +82,7 @@
   "row.private": { "other": "비공개 기여 {n}개" },
   "row.privateShare": "{n}% 비공개, 확인 불가 ({limit}%부터 표시).",
 
-  "badge.title": "contributor.top 배지 받기",
+  "badge.title": "contributors.top 배지 받기",
   "badge.description": "내 국가에서 가장 활발한 GitHub 사용자 중 내 순위를 보여 주는 배지를 GitHub 프로필 README에 추가하세요.",
   "badge.h1": "배지 받기",
   "badge.intro": "GitHub 프로필 README에 순위를 표시하세요. 배지는 내 국가가 업데이트될 때마다 자동으로 갱신됩니다.",

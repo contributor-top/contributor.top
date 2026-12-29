@@ -1,13 +1,13 @@
 ---
 title: 集計方法
-description: contributor.topがGitHubユーザーを選び、ランキングする方法。
+description: contributors.topがGitHubユーザーを選び、ランキングする方法。
 ---
 
 # 集計方法
 
 ## 対象となる人
 
-1. 国ごとに、プロフィールの**所在地**がその国または国内の都市に一致するユーザーをGitHubで検索します。各国の所在地文字列のリストは [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) にあり、プルリクエストを受け付けています。
+1. 国ごとに、プロフィールの**所在地**がその国または国内の都市に一致するユーザーをGitHubで検索します。各国の所在地文字列のリストは [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) にあり、プルリクエストを受け付けています。
 2. GitHubの検索はコントリビューション数で並べ替えられないため、一致したユーザーのうち**フォロワー数上位{{consider}}人**だけを対象にランキングします。各国のページには、対象者の中で最もフォロワーが少ない人の実際のフォロワー数が表示されます。
 3. Organizationとボットは除外します。
 4. 各ユーザーはちょうど**1つ**の国に属します。プロフィールの所在地で最初に挙げられた国です。複数の国が書かれている場合は、最初の国だけが数えられます。
@@ -40,7 +40,7 @@ GitHubは非公開の活動を、分割も検証もできない1つの数値と�
 
 ## ランキングの検証
 
-ランキングはこれらのルールと上記の並び順だけに従い、手作業で順位を動かすことはありません。しきい値は[`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml)にあり、その中の唯一の手動リスト`denylist_ids`は公開のプルリクエストでしか変更されません。各国について収集した数値はリポジトリの[`data`ブランチ](https://github.com/contributor-top/contributor.top/tree/data)にあるため、どのランキングも再計算して検証できます。
+ランキングはこれらのルールと上記の並び順だけに従い、手作業で順位を動かすことはありません。しきい値は[`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml)にあり、その中の唯一の手動リスト`denylist_ids`は公開のプルリクエストでしか変更されません。各国について収集した数値はリポジトリの[`data`ブランチ](https://github.com/contributors-top/contributors.top/tree/data)にあるため、どのランキングも再計算して検証できます。
 
 ## 自分が載っていないのはなぜ？
 

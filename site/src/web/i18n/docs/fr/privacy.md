@@ -1,6 +1,6 @@
 ---
 title: Confidentialité et retrait
-description: Quelles données contributor.top utilise et comment s'en faire retirer.
+description: Quelles données contributors.top utilise et comment s'en faire retirer.
 ---
 
 # Confidentialité et retrait
@@ -11,11 +11,11 @@ Uniquement des données publiques des profils GitHub : l'identifiant numérique
 
 ## Vous retirer
 
-Définissez sur GitHub un statut dont le message contient `contributor.top opt-out`, visible par tous, avec « Clear after: Don't clear ». Vous serez retiré de tous les classements et badges à la prochaine mise à jour de votre pays (sous deux jours environ) ; si la mise à jour de votre pays échoue à répétition, le statut est tout de même vérifié au début de chaque exécution du collecteur. Ensuite, vous pouvez supprimer le statut : le retrait reste en place.
+Définissez sur GitHub un statut dont le message contient `contributors.top opt-out`, visible par tous, avec « Clear after: Don't clear ». Vous serez retiré de tous les classements et badges à la prochaine mise à jour de votre pays (sous deux jours environ) ; si la mise à jour de votre pays échoue à répétition, le statut est tout de même vérifié au début de chaque exécution du collecteur. Ensuite, vous pouvez supprimer le statut : le retrait reste en place.
 
 Il n'y a volontairement ni formulaire ni issue à remplir : une demande publique lierait votre login au retrait pour toujours. Le statut ne nécessite aucun contact avec nous et n'est lu que sur votre propre profil, si bien que personne ne peut retirer ou ajouter quelqu'un d'autre.
 
-Nous ne conservons qu'un hachage à clé de l'identifiant de votre compte, pour ne pas vous ajouter de nouveau, dans une liste chiffrée qui est rechiffrée à chaque exécution : on ne peut y lire ni qui s'est retiré, ni combien de personnes, ni quand. Pour revenir, définissez un statut contenant `contributor.top opt-in`.
+Nous ne conservons qu'un hachage à clé de l'identifiant de votre compte, pour ne pas vous ajouter de nouveau, dans une liste chiffrée qui est rechiffrée à chaque exécution : on ne peut y lire ni qui s'est retiré, ni combien de personnes, ni quand. Pour revenir, définissez un statut contenant `contributors.top opt-in`.
 
 ## Ce que nous ne pouvons pas contrôler
 
@@ -23,4 +23,4 @@ Les copies faites avant le retrait : anciens commits du dépôt public, archive
 
 ## Contact
 
-Des questions sur cette page ? [Ouvrez une issue](https://github.com/contributor-top/contributor.top/issues).
+Des questions sur cette page ? [Ouvrez une issue](https://github.com/contributors-top/contributors.top/issues).

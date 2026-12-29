@@ -5,7 +5,7 @@
 
   "site.tagline": "Ülkelere göre en aktif GitHub kullanıcıları",
   "site.description": "Her ülkede son 12 aydaki herkese açık katkılara göre sıralanmış en aktif GitHub kullanıcıları.",
-  "site.notice": "Sıralamalar 2027'nin başında contributor[s].top adresine taşınacak.",
+  "site.notice": "contributor.top adresinden contributor[s].top adresine taşındık. Lütfen rozetlerinizi kontrol edin.",
   "nav.label": "Ana menü",
   "nav.countries": "Ülkeler",
   "nav.world": "Dünya",
@@ -84,7 +84,7 @@
   "row.private": { "one": "{n} özel katkı", "other": "{n} özel katkı" },
   "row.privateShare": "%{n} özel, doğrulanamıyor (%{limit} ve üzeri işaretlenir).",
 
-  "badge.title": "contributor.top rozetinizi alın",
+  "badge.title": "contributors.top rozetinizi alın",
   "badge.description": "Ülkenizdeki en aktif GitHub kullanıcıları arasındaki sıranızı gösteren bir rozeti GitHub profil README'nize ekleyin.",
   "badge.h1": "Rozetinizi alın",
   "badge.intro": "Sıranızı GitHub profil README'nizde gösterin. Rozet, ülkeniz her güncellendiğinde kendiliğinden güncellenir.",

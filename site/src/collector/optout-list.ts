@@ -15,7 +15,7 @@ const PAD_TO = 256;
 /** Part of the key derivation and the authenticated data: never change it (not even with the domain). */
 const VERSION = "opt-out list v1";
 const LIST_HEADER =
-  "# Encrypted opt-out list of contributor.top (AES-256-GCM): neither who nor how many. Re-encrypted on every run.";
+  "# Encrypted opt-out list of contributors.top (AES-256-GCM): neither who nor how many. Re-encrypted on every run.";
 const NONCE = 12;
 const TAG = 16;
 const HASH_BYTES = 32;

@@ -1,13 +1,13 @@
 ---
 title: Metodologi
-description: Cara contributor.top memilih dan memeringkat pengguna GitHub.
+description: Cara contributors.top memilih dan memeringkat pengguna GitHub.
 ---
 
 # Metodologi
 
 ## Siapa yang dipertimbangkan
 
-1. Untuk setiap negara, kami mencari pengguna GitHub yang **lokasi** profilnya cocok dengan negara tersebut atau salah satu kotanya. Daftar string lokasi untuk setiap negara ada di [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) dan terbuka untuk pull request.
+1. Untuk setiap negara, kami mencari pengguna GitHub yang **lokasi** profilnya cocok dengan negara tersebut atau salah satu kotanya. Daftar string lokasi untuk setiap negara ada di [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) dan terbuka untuk pull request.
 2. Pencarian GitHub tidak bisa mengurutkan berdasarkan kontribusi, jadi dari semua yang cocok kami mengambil **{{consider}} pengguna dengan pengikut terbanyak** dan hanya memeringkat mereka. Setiap halaman negara menampilkan jumlah pengikut sebenarnya dari orang dengan pengikut paling sedikit yang dipertimbangkan.
 3. Organisasi dan bot dikecualikan.
 4. Setiap orang masuk ke tepat **satu** negara: negara pertama yang disebut di lokasi profilnya. Jika beberapa negara dicantumkan, hanya yang pertama yang dihitung.
@@ -40,7 +40,7 @@ GitHub melaporkan aktivitas privat sebagai satu angka yang tidak bisa dipecah at
 
 ## Memeriksa peringkat
 
-Peringkat hanya mengikuti aturan ini dan urutan di atas; tidak ada yang dipindahkan secara manual. Ambang batasnya ada di [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), dan satu-satunya daftar manualnya, `denylist_ids`, hanya berubah lewat pull request publik. Angka yang dikumpulkan untuk setiap negara ada di [cabang `data`](https://github.com/contributor-top/contributor.top/tree/data) repositori, sehingga setiap peringkat bisa dihitung ulang dan diperiksa.
+Peringkat hanya mengikuti aturan ini dan urutan di atas; tidak ada yang dipindahkan secara manual. Ambang batasnya ada di [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), dan satu-satunya daftar manualnya, `denylist_ids`, hanya berubah lewat pull request publik. Angka yang dikumpulkan untuk setiap negara ada di [cabang `data`](https://github.com/contributors-top/contributors.top/tree/data) repositori, sehingga setiap peringkat bisa dihitung ulang dan diperiksa.
 
 ## Mengapa saya tidak ada di daftar?
 

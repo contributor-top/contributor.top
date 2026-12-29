@@ -1,6 +1,6 @@
 ---
 title: Privacidad y exclusión
-description: Qué datos usa contributor.top y cómo quitarte de ellos.
+description: Qué datos usa contributors.top y cómo quitarte de ellos.
 ---
 
 # Privacidad y exclusión
@@ -11,11 +11,11 @@ Solo datos públicos de los perfiles de GitHub: el ID numérico de tu cuenta, tu
 
 ## Cómo quitarte
 
-Pon en GitHub un estado con un mensaje que contenga `contributor.top opt-out`, visible para todos, con "Clear after: Don't clear". Se te quitará de todos los rankings e insignias en la siguiente actualización de tu país (en unos dos días); si la actualización de tu país sigue fallando, el estado se comprueba igualmente al inicio de cada ejecución del recolector. Después puedes quitar el estado: la exclusión se mantiene.
+Pon en GitHub un estado con un mensaje que contenga `contributors.top opt-out`, visible para todos, con "Clear after: Don't clear". Se te quitará de todos los rankings e insignias en la siguiente actualización de tu país (en unos dos días); si la actualización de tu país sigue fallando, el estado se comprueba igualmente al inicio de cada ejecución del recolector. Después puedes quitar el estado: la exclusión se mantiene.
 
 A propósito, no hay ningún formulario ni issue que rellenar: una solicitud pública vincularía tu nombre de usuario a la eliminación para siempre. El estado no requiere contactar con nosotros y solo se lee de tu propio perfil, así que nadie puede quitar ni añadir a otra persona.
 
-Solo guardamos un hash con clave del ID de tu cuenta para no volver a añadirte, en una lista cifrada que se vuelve a cifrar en cada ejecución: de ella no se puede saber quién se excluyó, cuántas personas lo hicieron ni cuándo. Para volver, pon un estado que contenga `contributor.top opt-in`.
+Solo guardamos un hash con clave del ID de tu cuenta para no volver a añadirte, en una lista cifrada que se vuelve a cifrar en cada ejecución: de ella no se puede saber quién se excluyó, cuántas personas lo hicieron ni cuándo. Para volver, pon un estado que contenga `contributors.top opt-in`.
 
 ## Lo que no podemos controlar
 
@@ -23,4 +23,4 @@ Las copias hechas antes de la eliminación: commits antiguos del repositorio pú
 
 ## Contacto
 
-Preguntas sobre esta página: [abre un issue](https://github.com/contributor-top/contributor.top/issues).
+Preguntas sobre esta página: [abre un issue](https://github.com/contributors-top/contributors.top/issues).
