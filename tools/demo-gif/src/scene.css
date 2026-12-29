@@ -1,4 +1,4 @@
-/* Scenes of the contributor.top demo GIF. The stage is always 960×540 CSS px; the recorder picks the device scale.
+/* Scenes of the contributors.top demo GIF. The stage is always 960×540 CSS px; the recorder picks the device scale.
    Colours are the site's dark theme (site/src/web/styles/global.css) and the badge colours of
    site/src/collector/badges.ts. Backgrounds are flat on purpose: gradients and noise dither badly in a GIF. */
 :root {
@@ -37,12 +37,12 @@ h1 { font-weight: 700; white-space: nowrap; letter-spacing: -0.036em; }
 /* Brand */
 .brand { left: 0; width: 960px; height: 92px; top: 118px; }
 .brand > * { position: absolute; }
-.mark { left: 190px; top: 0; width: 92px; height: 92px; border-radius: 22px; background: #010409; border: 1px solid var(--line); }
+.mark { left: 172px; top: 0; width: 92px; height: 92px; border-radius: 22px; background: #010409; border: 1px solid var(--line); }
 .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.word { left: 305px; top: 0; line-height: 92px; font-size: 66px; font-weight: 700; letter-spacing: -0.036em; white-space: nowrap; }
+.word { left: 287px; top: 0; line-height: 92px; font-size: 66px; font-weight: 700; letter-spacing: -0.036em; white-space: nowrap; }
 .brand.small { top: 92px; height: 80px; }
-.brand.small .mark { left: 219px; width: 80px; height: 80px; border-radius: 19px; }
-.brand.small .word { left: 320px; line-height: 80px; font-size: 60px; }
+.brand.small .mark { left: 203px; width: 80px; height: 80px; border-radius: 19px; }
+.brand.small .word { left: 304px; line-height: 80px; font-size: 60px; }
 .tagline { left: 0; width: 960px; top: 242px; line-height: 34px; text-align: center; font-size: 25px; color: var(--muted); }
 .tagline b { color: var(--fg); }
 

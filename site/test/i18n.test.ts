@@ -76,8 +76,8 @@ describe("translations", () => {
       }
       // The status phrases are read literally from GitHub profiles: never translated.
       const privacy = readFileSync(join(dir, "docs", lang, "privacy.md"), "utf8");
-      expect(privacy).toContain("`contributor.top opt-out`");
-      expect(privacy).toContain("`contributor.top opt-in`");
+      expect(privacy).toContain("`contributors.top opt-out`");
+      expect(privacy).toContain("`contributors.top opt-in`");
     });
 
     // Translations come from outside contributors: Markdown only (raw HTML would reach the page untouched, e.g. a
@@ -87,7 +87,7 @@ describe("translations", () => {
         const path = join(dir, "docs", lang, `${doc}.md`);
         const prose = readFileSync(path, "utf8").replace(/`[^`]*`/g, "");
         expect(prose, path).not.toMatch(/<[a-z!/?]/i);
-        const known = /^https:\/\/github\.com\/contributor-top\//;
+        const known = /^https:\/\/github\.com\/contributors-top\//;
         const links = [...prose.matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1] ?? "");
         // Bare addresses become links too (GFM).
         const bare = [...prose.matchAll(/\b[a-z][a-z0-9+.-]*:\/\/[^\s)\]>]+/gi)].map((m) => m[0]);

@@ -13,7 +13,7 @@ body:
     id: page
     attributes:
       label: Page (optional)
-      description: The address of the page with the mistake, e.g. https://contributor.top/de/methodology/.
+      description: The address of the page with the mistake, e.g. https://contributors.top/de/methodology/.
   - type: textarea
     id: text
     attributes:

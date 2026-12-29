@@ -5,7 +5,7 @@
 
   "site.tagline": "各国最活跃的 GitHub 用户",
   "site.description": "每个国家最活跃的 GitHub 用户，按过去 12 个月的公开贡献排名。",
-  "site.notice": "排行榜将于 2027 年初迁移至 contributor[s].top。",
+  "site.notice": "我们已从 contributor.top 迁移至 contributor[s].top。请检查您的徽章。",
   "nav.label": "主导航",
   "nav.countries": "国家",
   "nav.world": "全球",
@@ -82,7 +82,7 @@
   "row.private": { "other": "{n} 次私有贡献" },
   "row.privateShare": "{n}% 为私有，无法核实（达到 {limit}% 即标记）。",
 
-  "badge.title": "获取你的 contributor.top 徽章",
+  "badge.title": "获取你的 contributors.top 徽章",
   "badge.description": "在 GitHub 个人资料 README 中添加徽章，显示你在本国最活跃 GitHub 用户中的排名。",
   "badge.h1": "获取徽章",
   "badge.intro": "在 GitHub 个人资料 README 中展示你的排名。每当你所在的国家更新时，徽章都会自动更新。",

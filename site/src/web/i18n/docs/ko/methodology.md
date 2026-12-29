@@ -1,13 +1,13 @@
 ---
 title: 산정 방식
-description: contributor.top이 GitHub 사용자를 선정하고 순위를 매기는 방법.
+description: contributors.top이 GitHub 사용자를 선정하고 순위를 매기는 방법.
 ---
 
 # 산정 방식
 
 ## 집계 대상
 
-1. 국가마다 프로필 **위치**가 해당 국가나 그 국가의 도시 중 하나와 일치하는 사용자를 GitHub에서 검색합니다. 국가별 위치 문자열 목록은 [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets)에 있으며, 풀 리퀘스트로 누구나 수정을 제안할 수 있습니다.
+1. 국가마다 프로필 **위치**가 해당 국가나 그 국가의 도시 중 하나와 일치하는 사용자를 GitHub에서 검색합니다. 국가별 위치 문자열 목록은 [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets)에 있으며, 풀 리퀘스트로 누구나 수정을 제안할 수 있습니다.
 2. GitHub 검색은 기여 수로 정렬할 수 없으므로, 일치하는 사용자 중 **팔로워가 가장 많은 {{consider}}명**만 골라 순위를 매깁니다. 각 국가 페이지에는 대상자 중 팔로워가 가장 적은 사람의 실제 팔로워 수가 표시됩니다.
 3. 조직과 봇은 제외됩니다.
 4. 모든 사용자는 정확히 **하나의** 국가에 속합니다. 프로필 위치에서 처음 언급된 국가입니다. 여러 국가가 적혀 있으면 첫 번째 국가만 집계됩니다.
@@ -40,7 +40,7 @@ GitHub는 비공개 활동을 나누거나 검증할 수 없는 하나의 숫자
 
 ## 순위 검증하기
 
-순위는 이 규칙들과 위의 정렬 순서만 따르며, 누구도 손으로 옮기지 않습니다. 기준값은 [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml)에 있고, 그 안의 유일한 수동 목록인 `denylist_ids`는 공개 풀 리퀘스트로만 바뀝니다. 국가마다 수집한 숫자는 저장소의 [`data` 브랜치](https://github.com/contributor-top/contributor.top/tree/data)에 있으므로, 어떤 순위든 다시 계산해 검증할 수 있습니다.
+순위는 이 규칙들과 위의 정렬 순서만 따르며, 누구도 손으로 옮기지 않습니다. 기준값은 [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml)에 있고, 그 안의 유일한 수동 목록인 `denylist_ids`는 공개 풀 리퀘스트로만 바뀝니다. 국가마다 수집한 숫자는 저장소의 [`data` 브랜치](https://github.com/contributors-top/contributors.top/tree/data)에 있으므로, 어떤 순위든 다시 계산해 검증할 수 있습니다.
 
 ## 왜 제가 목록에 없나요?
 

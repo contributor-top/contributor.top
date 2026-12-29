@@ -1,13 +1,13 @@
 ---
 title: Methodik
-description: Wie contributor.top GitHub-Nutzer auswählt und rankt.
+description: Wie contributors.top GitHub-Nutzer auswählt und rankt.
 ---
 
 # Methodik
 
 ## Wer berücksichtigt wird
 
-1. Für jedes Land suchen wir auf GitHub nach Nutzern, deren **Standort** im Profil zum Land oder zu einer seiner Städte passt. Die Liste der Standortangaben für jedes Land liegt in [`presets/`](https://github.com/contributor-top/contributor.top/tree/main/presets) und ist offen für Pull Requests.
+1. Für jedes Land suchen wir auf GitHub nach Nutzern, deren **Standort** im Profil zum Land oder zu einer seiner Städte passt. Die Liste der Standortangaben für jedes Land liegt in [`presets/`](https://github.com/contributors-top/contributors.top/tree/main/presets) und ist offen für Pull Requests.
 2. Die GitHub-Suche kann nicht nach Beiträgen sortieren, daher nehmen wir unter allen Treffern die **{{consider}} Nutzer mit den meisten Followern** und ranken nur diese. Jede Länderseite zeigt die tatsächliche Follower-Zahl der Person mit den wenigsten Followern unter den Berücksichtigten.
 3. Organisationen und Bots werden ausgeschlossen.
 4. Jede Person gehört zu genau **einem** Land: dem ersten, das im Standort ihres Profils genannt wird. Sind mehrere Länder angegeben, zählt nur das erste.
@@ -40,7 +40,7 @@ GitHub meldet private Aktivität als eine einzige Zahl, die sich weder aufschlü
 
 ## Die Rankings überprüfen
 
-Die Rankings folgen nur diesen Regeln und der obigen Reihenfolge; niemand wird von Hand verschoben. Die Schwellenwerte stehen in [`config.yml`](https://github.com/contributor-top/contributor.top/blob/main/config.yml), und deren einzige manuelle Liste, `denylist_ids`, ändert sich nur durch einen öffentlichen Pull Request. Die für jedes Land gesammelten Zahlen liegen im [Branch `data`](https://github.com/contributor-top/contributor.top/tree/data) des Repositorys, sodass sich jedes Ranking nachrechnen und überprüfen lässt.
+Die Rankings folgen nur diesen Regeln und der obigen Reihenfolge; niemand wird von Hand verschoben. Die Schwellenwerte stehen in [`config.yml`](https://github.com/contributors-top/contributors.top/blob/main/config.yml), und deren einzige manuelle Liste, `denylist_ids`, ändert sich nur durch einen öffentlichen Pull Request. Die für jedes Land gesammelten Zahlen liegen im [Branch `data`](https://github.com/contributors-top/contributors.top/tree/data) des Repositorys, sodass sich jedes Ranking nachrechnen und überprüfen lässt.
 
 ## Warum bin ich nicht dabei?
 

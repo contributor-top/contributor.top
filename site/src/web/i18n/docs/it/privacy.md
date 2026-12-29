@@ -1,6 +1,6 @@
 ---
 title: Privacy e rimozione
-description: Quali dati usa contributor.top e come farsi rimuovere.
+description: Quali dati usa contributors.top e come farsi rimuovere.
 ---
 
 # Privacy e rimozione
@@ -11,11 +11,11 @@ Solo dati pubblici dei profili GitHub: l'ID numerico del tuo account, il login, 
 
 ## Come farsi rimuovere
 
-Imposta su GitHub uno stato con un messaggio che contiene `contributor.top opt-out`, visibile a tutti, con «Clear after: Don't clear». Verrai rimosso da tutte le classifiche e da tutti i badge al successivo aggiornamento del tuo paese (entro circa due giorni); se l'aggiornamento del tuo paese continua a fallire, lo stato viene comunque controllato all'inizio di ogni esecuzione del collector. Dopo puoi togliere lo stato: la rimozione resta.
+Imposta su GitHub uno stato con un messaggio che contiene `contributors.top opt-out`, visibile a tutti, con «Clear after: Don't clear». Verrai rimosso da tutte le classifiche e da tutti i badge al successivo aggiornamento del tuo paese (entro circa due giorni); se l'aggiornamento del tuo paese continua a fallire, lo stato viene comunque controllato all'inizio di ogni esecuzione del collector. Dopo puoi togliere lo stato: la rimozione resta.
 
 Non c'è volutamente nessun modulo o issue da compilare: una richiesta pubblica legherebbe per sempre il tuo login alla rimozione. Lo stato non richiede alcun contatto con noi e viene letto solo dal tuo profilo, quindi nessuno può rimuovere o aggiungere qualcun altro.
 
-Conserviamo solo un hash con chiave dell'ID del tuo account, perché tu non venga aggiunto di nuovo, in un elenco cifrato che viene cifrato di nuovo a ogni esecuzione: da esso non si può sapere né chi si è rimosso, né quante persone, né quando. Per tornare, imposta uno stato che contiene `contributor.top opt-in`.
+Conserviamo solo un hash con chiave dell'ID del tuo account, perché tu non venga aggiunto di nuovo, in un elenco cifrato che viene cifrato di nuovo a ogni esecuzione: da esso non si può sapere né chi si è rimosso, né quante persone, né quando. Per tornare, imposta uno stato che contiene `contributors.top opt-in`.
 
 ## Cosa non possiamo controllare
 
@@ -23,4 +23,4 @@ Le copie fatte prima della rimozione: vecchi commit del repository pubblico, arc
 
 ## Contatti
 
-Domande su questa pagina: [apri una issue](https://github.com/contributor-top/contributor.top/issues).
+Domande su questa pagina: [apri una issue](https://github.com/contributors-top/contributors.top/issues).

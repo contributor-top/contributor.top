@@ -1,6 +1,6 @@
 ---
 title: 隐私与退出
-description: contributor.top 使用哪些数据，以及如何将自己移除。
+description: contributors.top 使用哪些数据，以及如何将自己移除。
 ---
 
 # 隐私与退出
@@ -11,11 +11,11 @@ description: contributor.top 使用哪些数据，以及如何将自己移除。
 
 ## 将自己移除
 
-将你的 GitHub 状态设置为包含 `contributor.top opt-out` 的消息，对所有人可见，并选择“Clear after: Don't clear”。在你所在国家下次更新时（大约两天内），你会从所有排名和徽章中移除；如果你所在国家的更新一直失败，每次收集程序开始运行时仍会检查该状态。之后你可以删除该状态，退出依然有效。
+将你的 GitHub 状态设置为包含 `contributors.top opt-out` 的消息，对所有人可见，并选择“Clear after: Don't clear”。在你所在国家下次更新时（大约两天内），你会从所有排名和徽章中移除；如果你所在国家的更新一直失败，每次收集程序开始运行时仍会检查该状态。之后你可以删除该状态，退出依然有效。
 
 我们特意不提供表单或议题来提交申请：公开的请求会让你的用户名永远与移除联系在一起。设置状态无需联系我们，而且只从你自己的个人资料中读取，因此任何人都无法移除或添加他人。
 
-为了不让你被重新加入，我们只保存你账号 ID 的带密钥哈希，存放在一个每次运行都会重新加密的加密列表中：从中既无法得知谁退出、有多少人退出，也无法得知何时退出。如需回来，请设置包含 `contributor.top opt-in` 的状态。
+为了不让你被重新加入，我们只保存你账号 ID 的带密钥哈希，存放在一个每次运行都会重新加密的加密列表中：从中既无法得知谁退出、有多少人退出，也无法得知何时退出。如需回来，请设置包含 `contributors.top opt-in` 的状态。
 
 ## 我们无法控制的内容
 
@@ -23,4 +23,4 @@ description: contributor.top 使用哪些数据，以及如何将自己移除。
 
 ## 联系
 
-关于本页面的问题：[提交议题](https://github.com/contributor-top/contributor.top/issues)。
+关于本页面的问题：[提交议题](https://github.com/contributors-top/contributors.top/issues)。

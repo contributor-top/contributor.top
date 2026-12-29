@@ -14,9 +14,9 @@ const badgeColor = (rank) => BADGE_COLORS[rank] ?? BADGE_BLUE;
 // label, "(public contributions)".
 // pages/badge.astro builds exactly this Markdown (style "flat" is the page's default).
 const SNIPPET = [
-  ['p', '[!['], ['t', 'contributor.top'], ['p', ']('],
-  ['u', 'https://img.shields.io/endpoint?url=https%3A%2F%2Fcontributor.top%2Fu%2Fnereid-codes.json&style=flat'],
-  ['p', ')]('], ['u', 'https://contributor.top/find/?login=nereid-codes'], ['p', ')'],
+  ['p', '[!['], ['t', 'contributors.top'], ['p', ']('],
+  ['u', 'https://img.shields.io/endpoint?url=https%3A%2F%2Fcontributors.top%2Fu%2Fnereid-codes.json&style=flat'],
+  ['p', ')]('], ['u', 'https://contributors.top/find/?login=nereid-codes'], ['p', ')'],
 ];
 
 // ---------- fiction: a country and six people that do not exist ----------

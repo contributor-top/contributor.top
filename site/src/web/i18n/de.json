@@ -5,7 +5,7 @@
 
   "site.tagline": "Die aktivsten GitHub-Nutzer nach Land",
   "site.description": "Die aktivsten GitHub-Nutzer in jedem Land, gerankt nach öffentlichen Beiträgen der letzten 12 Monate.",
-  "site.notice": "Die Rankings ziehen Anfang 2027 auf contributor[s].top um.",
+  "site.notice": "Wir sind von contributor.top zu contributor[s].top umgezogen. Bitte prüfe deine Badges.",
   "nav.label": "Hauptmenü",
   "nav.countries": "Länder",
   "nav.world": "Welt",
@@ -84,7 +84,7 @@
   "row.private": { "one": "{n} privater Beitrag", "other": "{n} private Beiträge" },
   "row.privateShare": "{n} % privat, nicht überprüfbar (markiert ab {limit} %).",
 
-  "badge.title": "Hol dir dein contributor.top-Badge",
+  "badge.title": "Hol dir dein contributors.top-Badge",
   "badge.description": "Füge deinem GitHub-Profil-README ein Badge mit deinem Rang unter den aktivsten GitHub-Nutzern deines Landes hinzu.",
   "badge.h1": "Hol dir dein Badge",
   "badge.intro": "Zeige deinen Rang im README deines GitHub-Profils. Das Badge aktualisiert sich von selbst, sobald dein Land aktualisiert wird.",

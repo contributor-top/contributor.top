@@ -6,7 +6,7 @@ import { type WorldRow, worldRanking } from "../../collector/world.ts";
 
 export const config = loadConfig();
 /** The site's address, as in astro.config.mjs, without a trailing slash. */
-export const SITE = "https://contributor.top";
+export const SITE = "https://contributors.top";
 const listed = listedCountries(config.reserved_slugs);
 const presets = listed.presets;
 const countries = new Map(listed.countries.map((c) => [c.slug, c]));

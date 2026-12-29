@@ -5,7 +5,7 @@
 
   "site.tagline": "国別・最もアクティブなGitHubユーザー",
   "site.description": "各国で最もアクティブなGitHubユーザーを、過去12か月の公開コントリビューション数でランキングしています。",
-  "site.notice": "ランキングは2027年初めにcontributor[s].topへ移転します。",
+  "site.notice": "contributor.topからcontributor[s].topへ移転しました。バッジをご確認ください。",
   "nav.label": "メインメニュー",
   "nav.countries": "国",
   "nav.world": "世界",
@@ -82,7 +82,7 @@
   "row.private": { "other": "非公開コントリビューション{n}件" },
   "row.privateShare": "{n}%が非公開で確認できません（{limit}%以上で表示）。",
 
-  "badge.title": "contributor.topのバッジを入手",
+  "badge.title": "contributors.topのバッジを入手",
   "badge.description": "国内で最もアクティブなGitHubユーザーの中でのあなたの順位を示すバッジを、GitHubプロフィールのREADMEに追加しましょう。",
   "badge.h1": "バッジを入手",
   "badge.intro": "GitHubプロフィールのREADMEに順位を表示できます。バッジは、あなたの国が更新されるたびに自動で更新されます。",

@@ -135,7 +135,7 @@ export class GitHubGraphQL {
         headers: {
           Authorization: `bearer ${await this.options.token()}`,
           "Content-Type": "application/json",
-          "User-Agent": "contributor.top-collector",
+          "User-Agent": "contributors.top-collector",
         },
         body: JSON.stringify({ query, variables }),
       });

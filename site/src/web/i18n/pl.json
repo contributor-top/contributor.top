@@ -5,7 +5,7 @@
 
   "site.tagline": "Najaktywniejsi użytkownicy GitHuba według krajów",
   "site.description": "Najaktywniejsi użytkownicy GitHuba w każdym kraju, uszeregowani według publicznych kontrybucji z ostatnich 12 miesięcy.",
-  "site.notice": "Rankingi przeniosą się na contributor[s].top na początku 2027 roku.",
+  "site.notice": "Przenieśliśmy się z contributor.top na contributor[s].top. Sprawdź swoje odznaki.",
   "nav.label": "Menu główne",
   "nav.countries": "Kraje",
   "nav.world": "Świat",
@@ -113,7 +113,7 @@
   },
   "row.privateShare": "Prywatne: {n}%, nie da się sprawdzić (oznaczamy od {limit}%).",
 
-  "badge.title": "Zdobądź odznakę contributor.top",
+  "badge.title": "Zdobądź odznakę contributors.top",
   "badge.description": "Dodaj do README swojego profilu GitHub odznakę z twoim miejscem wśród najaktywniejszych użytkowników GitHuba w twoim kraju.",
   "badge.h1": "Zdobądź odznakę",
   "badge.intro": "Pokaż swoje miejsce w README profilu GitHub. Odznaka aktualizuje się sama przy każdej aktualizacji twojego kraju.",

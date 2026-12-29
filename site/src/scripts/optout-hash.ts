@@ -18,7 +18,7 @@ const response = await fetch(`https://api.github.com/users/${encodeURIComponent(
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "contributor.top-collector",
+    "User-Agent": "contributors.top-collector",
   },
 });
 if (!response.ok) throw new Error(`GitHub user lookup failed (${response.status})`);

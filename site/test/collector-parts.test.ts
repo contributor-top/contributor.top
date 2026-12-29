@@ -179,7 +179,7 @@ describe("GitHub App token", () => {
       if (url.endsWith("/installation")) return response(json({ id: 42 }));
       if (url.endsWith("/access_tokens")) {
         expect(JSON.parse(init.body ?? "{}")).toEqual({
-          repositories: ["contributor.top"],
+          repositories: ["contributors.top"],
           permissions: { contents: "write", actions: "write" },
         });
         return response(
@@ -201,7 +201,7 @@ describe("GitHub App token", () => {
     const token = installationToken({
       appId: "1",
       privateKey: pem,
-      repo: "contributor-top/contributor.top",
+      repo: "contributors-top/contributors.top",
       fetch,
       clock,
     });
@@ -211,7 +211,7 @@ describe("GitHub App token", () => {
     await clock.sleep(15 * 60_000);
     expect(await token()).toBe("ghs_2"); // 5 minutes left: refreshed
     expect(calls.filter((c) => c.startsWith("POST"))).toHaveLength(2);
-    expect(calls[0]).toBe("GET /repos/contributor-top/contributor.top/installation");
+    expect(calls[0]).toBe("GET /repos/contributors-top/contributors.top/installation");
   });
 
   it("fails loudly when the App is not installed or the key is wrong", async () => {
@@ -231,7 +231,7 @@ describe("GitHub App token", () => {
     const token = installationToken({
       appId: "1",
       privateKey: pem,
-      repo: "contributor-top/contributor.top",
+      repo: "contributors-top/contributors.top",
       fetch: flaky,
       clock,
     });
@@ -257,7 +257,7 @@ describe("GitHub App token", () => {
     const token = installationToken({
       appId: "1",
       privateKey: pem,
-      repo: "contributor-top/contributor.top",
+      repo: "contributors-top/contributors.top",
       fetch: cut,
       clock,
     });
